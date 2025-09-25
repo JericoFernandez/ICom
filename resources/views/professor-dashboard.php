@@ -17,7 +17,11 @@
         </div>
     </nav>
 
-    <?php include 'components/sidebar.php'; ?>
+    <?php
+        include 'components/sidebar.php';
+        $currentPage = basename($_SERVER['PHP_SELF']);
+        renderSidebar($currentPage);
+    ?>
 
     <!-- Main Content -->
     <main class="content">
