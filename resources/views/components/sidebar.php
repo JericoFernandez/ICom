@@ -65,7 +65,7 @@ function renderSidebar($activePage = '') {
                         </li>';
 
                     // Help (outside dropdown)
-                    echo '<li><a href="help.php" class="nav-link '.($activePage == "help.php" ? "active" : "").'"><i class="bi bi-question-circle text-danger me-2"></i> Help & Support</a></li>';
+                    echo '<li><a href="help-support.php" class="nav-link '.($activePage == "help-support.php" ? "active" : "").'"><i class="bi bi-question-circle text-danger me-2"></i> Help & Support</a></li>';
 
     echo        '</ul>
             </div>
