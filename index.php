@@ -11,7 +11,7 @@
 <body>
   <main class="auth-card mx-1 my-4">
     <div class="text-center">
-      <div class="brand-title">Name Here</div>
+      <div class="brand-title">Icom</div>
       <div class="brand-sub">Connect Through Understanding</div>
 
       <!-- Tabs -->

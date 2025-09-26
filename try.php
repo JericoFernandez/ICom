@@ -1,294 +1,122 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Professor Dashboard</title>
-
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
-  <style>
-    body {
-      background:#f9fafb;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
-    }
-    .sidebar {
-      width:260px;
-      min-height:100vh;
-      background:#fff;
-      border-right:1px solid #e5e7eb;
-      padding:1.5rem 1rem;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 1045;
-      transition: transform .3s ease-in-out;
-    }
-    .sidebar.hide { transform: translateX(-100%); }
-    @media (min-width: 992px) { .sidebar { transform: none !important; } }
-    .brand { font-weight:700; color:#1976d2; font-size:1.3rem; }
-    .pro-badge { background:#e0f2fe; color:#0284c7; font-size:.7rem; padding:2px 6px; border-radius:8px; margin-left:4px; }
-    .profile { margin:1.2rem 0; }
-    .avatar {
-      width:46px; height:46px;
-      border-radius:50%;
-      background:#334155; color:#fff;
-      display:flex; align-items:center; justify-content:center;
-      font-weight:600; font-size:1rem;
-    }
-    .nav-section { margin-top:2rem; }
-    .nav-section h6 {
-      font-size:.75rem; font-weight:600;
-      color:#6b7280; margin-bottom:.5rem;
-      text-transform:uppercase;
-    }
-    .nav-link { color:#374151; font-weight:500; border-radius:8px; }
-    .nav-link.active, .nav-link:hover { background:#f3f4f6; color:#1976d2; }
-    .content { padding:2rem; margin-left:260px; transition: margin .3s; }
-    @media (max-width: 991.98px) { .content { margin-left:0; } }
-    .stat-card {
-      background:#fff; border-radius:12px; padding:1rem 1.2rem;
-      box-shadow:0 2px 4px rgba(0,0,0,0.05);
-    }
-    .quick-card {
-      background:#ecfdf5; border-radius:12px;
-      padding:1.2rem; text-align:center; font-weight:600;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="resources/css/profile-settings.css">
+  <title>Profile Settings</title>
 </head>
-<body>
+<body class="d-flex">
 
-  <!-- Top Navbar for Mobile -->
-  <nav class="navbar navbar-light bg-white border-bottom d-lg-none">
+  <?php
+    include 'resources/views/components/sidebar.php';
+    $currentPage = basename($_SERVER['PHP_SELF']);
+  ?>
+
+  <!-- ✅ Sidebar permanent on desktop -->
+  <div class="d-none d-lg-block">
+    <?php renderSidebar($currentPage); ?>
+  </div>
+
+  <!-- ✅ Mobile Navbar with Offcanvas toggle -->
+  <nav class="navbar navbar-light bg-white border-bottom d-lg-none w-100">
     <div class="container-fluid">
-      <button class="btn" onclick="toggleSidebar()"><i class="bi bi-list fs-3"></i></button>
-      <span class="fw-bold">Professor Dashboard</span>
+      <button class="btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar">
+        <i class="bi bi-list fs-3"></i>
+      </button>
+      <span class="fw-bold">Profile Settings</span>
     </div>
   </nav>
 
-  <!-- Sidebar -->
-  <aside id="sidebar" class="sidebar hide">
-    <div>
-      <div class="d-flex align-items-center justify-content-between">
-        <div class="brand">Name Here <span class="pro-badge">PRO</span></div>
-        <button class="btn d-lg-none" onclick="toggleSidebar()"><i class="bi bi-x-lg"></i></button>
-      </div>
-
-      <div class="profile d-flex align-items-center gap-3">
-        <div class="avatar">JS</div>
-        <div>
-          <div class="fw-semibold">Jacky Sangrones</div>
-          <small class="text-muted">Professional Teacher</small>
-        </div>
-      </div>
-
-      <div class="nav-section">
-        <h6>Main</h6>
-        <ul class="nav flex-column gap-1">
-          <li><a href="#" class="nav-link active"><i class="bi bi-bar-chart me-2"></i> Dashboard</a></li>
-          <li><a href="#" class="nav-link d-flex justify-content-between align-items-center">
-            <span><i class="bi bi-collection me-2"></i> Content Library</span>
-            <span class="badge rounded-pill bg-primary">26</span>
-          </a></li>
-        </ul>
-      </div>
-
-      <div class="nav-section">
-        <h6>Account</h6>
-        <ul class="nav flex-column gap-1">
-          <li><a href="#" class="nav-link"><i class="bi bi-gear me-2"></i> Settings</a></li>
-          <li><a href="#" class="nav-link"><i class="bi bi-question-circle me-2 text-danger"></i> Help & Support</a></li>
-        </ul>
-      </div>
+  <!-- ✅ Offcanvas Sidebar for mobile -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSidebar">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Menu</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
     </div>
-
-    <div>
-      <a href="#" class="btn btn-outline-secondary w-100"><i class="bi bi-box-arrow-right me-2"></i> Sign Out</a>
+    <div class="offcanvas-body p-0">
+      <?php renderSidebar($currentPage); ?>
     </div>
-  </aside>
+  </div>
 
   <!-- Main Content -->
-  <main class="content">
+  <main class="content flex-grow-1 p-3">
+    <h3 class="fw-bold mb-2">Personal Information</h3>
+    <p class="text-muted mb-4">Update your basic profile information and role settings</p>
 
-    <!-- Header -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <div>
-        <h3 class="fw-bold">Welcome back, Jacky</h3>
-        <p class="text-muted">Here’s your teaching impact overview and quick actions</p>
+    <!-- Profile Settings Form -->
+    <form action="update_profile.php" method="POST" enctype="multipart/form-data" class="mb-5">
+      <!-- Profile Header -->
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div class="d-flex align-items-center">
+          <!-- Avatar Preview -->
+          <img src="https://via.placeholder.com/60" alt="Avatar" class="rounded-circle me-3" width="60" height="60">
+          <div>
+            <h5 class="mb-0">Jacky Sangrones</h5>
+            <small class="text-muted">jacky@icom.com</small>
+          </div>
+        </div>
+        <!-- Change Avatar -->
+        <div>
+          <label for="avatar" class="btn btn-outline-secondary btn-sm mb-0">Change Avatar</label>
+          <input type="file" name="avatar" id="avatar" class="d-none" accept="image/*">
+        </div>
       </div>
-      <button class="btn btn-primary"><i class="bi bi-upload me-2"></i> Publish Material</button>
-    </div>
 
-    <!-- Stats -->
-    <div class="row g-3 mb-4">
-      <div class="col-md-3">
-        <div class="stat-card">
-          <div class="d-flex align-items-center">
-            <i class="bi bi-journal-text fs-1 me-3" style="color: #3BAFDA;"></i>
-            <div class="w-100">
-              <div class="d-flex justify-content-between align-items-baseline">
-                <h4 class="mb-0">23</h4>
-                <span class="badge rounded-pill text-bg-success">+12%</span>
-              </div>
-              <small class="text-muted">Learning Materials</small>
-            </div>
-          </div>
+      <!-- Full Name -->
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+          <label for="full_name" class="form-label fw-semibold">Full Name</label>
+          <input type="text" id="full_name" name="full_name" class="form-control mb-2" value="Jacky Sangrones" required>
+          <small class="text-muted">Your display name shown to students and other instructors</small>
         </div>
       </div>
-      <div class="col-md-3">
-        <div class="stat-card">
-          <div class="d-flex align-items-center">
-            <i class="bi bi-eye fs-1 me-3" style="color: #3BAFDA;"></i>
-            <div class="w-100">
-              <div class="d-flex justify-content-between align-items-baseline">
-                <h4 class="mb-0">2.0K</h4>
-                <span class="badge rounded-pill text-bg-success">+20%</span>
-              </div>
-              <small class="text-muted">Total Views</small>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="stat-card">
-          <div class="d-flex align-items-center">
-            <i class="bi bi-people fs-1 me-3" style="color: #3BAFDA;"></i>
-            <div class="w-100">
-              <div class="d-flex justify-content-between align-items-baseline">
-                <h4 class="mb-0">156</h4>
-                <span class="badge rounded-pill text-bg-success">+8%</span>
-              </div>
-              <small class="text-muted">Active Students</small>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="stat-card">
-          <div class="d-flex align-items-center">
-            <i class="bi bi-graph-up fs-1 me-3" style="color: #3BAFDA;"></i>
-            <div class="w-100">
-              <div class="d-flex justify-content-between align-items-baseline">
-                <h4 class="mb-0">88%</h4>
-                <span class="badge rounded-pill text-bg-success">+12%</span>
-              </div>
-              <small class="text-muted">Engagement Rate</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Quick Content Row -->
-    <div class="row g-3 mb-4">
-      <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100 p-3 d-flex flex-row align-items-center">
-          <div class="rounded-4 d-flex align-items-center justify-content-center" style="width:60px; height:60px; background:#68D391">
-            <i class="bi bi-play-btn-fill fs-3" style="color: #276749"></i>
+      <!-- Email -->
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+          <label for="email" class="form-label fw-semibold">Email Address</label>
+          <div class="d-flex align-items-center mb-2">
+            <input type="email" id="email" name="email" class="form-control me-2" value="jacky@icom.com" required>
+            <span class="badge rounded-pill bg-success">VERIFIED</span>
           </div>
-          <div class="ms-3">
-            <h4 class="fw-bold mb-0">10</h4>
-            <small class="text-muted">Total Videos</small>
-          </div>
+          <small class="text-muted">Primary email for account notifications and communication</small>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100 p-3 d-flex flex-row align-items-center">
-          <div class="rounded-4 d-flex align-items-center justify-content-center" style="width:60px; height:60px; background:#68D391">
-            <i class="bi bi-image-fill fs-3" style="color: #276749"></i>
-          </div>
-          <div class="ms-3">
-            <h4 class="fw-bold mb-0">8</h4>
-            <small class="text-muted">Total Images</small>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card shadow-sm border-0 h-100 p-3 d-flex flex-row align-items-center">
-          <div class="rounded-4 d-flex align-items-center justify-content-center" style="width:60px; height:60px; background:#68D391">
-            <i class="bi bi-file-earmark-pdf-fill fs-3" style="color: #276749"></i>
-          </div>
-          <div class="ms-3">
-            <h4 class="fw-bold mb-0">5</h4>
-            <small class="text-muted">Total PDFs</small>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Recent Activity Card -->
-    <div class="card shadow-sm border-0 mb-4">
-      <div class="card-header bg-white d-flex justify-content-between align-items-center border-0">
-        <h6 class="mb-0 fw-bold">Recent Activity</h6>
-        <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+      <!-- Role -->
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+          <label for="role" class="form-label fw-semibold">Role</label>
+          <select class="form-select mb-2" id="role" name="role" required>
+            <option selected>Professional</option>
+            <option>Student</option>
+            <option>Admin</option>
+          </select>
+          <small class="text-muted">Your primary role determines available features and content</small>
+        </div>
       </div>
-      <div class="card-body">
-        <ul class="list-unstyled mb-0">
-          <li class="d-flex justify-content-between align-items-start mb-3">
-            <div>
-              <div class="fw-semibold">Uploaded new video</div>
-              <small class="text-muted">2 hours ago</small>
-            </div>
-            <div class="dropdown">
-              <button class="btn btn-sm btn-light border-0" data-bs-toggle="dropdown">
-                <i class="bi bi-three-dots-vertical"></i>
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#">View</a></li>
-                <li><a class="dropdown-item" href="#">Edit</a></li>
-                <li><a class="dropdown-item" href="#">Delete</a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="d-flex justify-content-between align-items-start mb-3">
-            <div>
-              <div class="fw-semibold">Added a new document</div>
-              <small class="text-muted">5 hours ago</small>
-            </div>
-            <div class="dropdown">
-              <button class="btn btn-sm btn-light border-0" data-bs-toggle="dropdown">
-                <i class="bi bi-three-dots-vertical"></i>
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#">View</a></li>
-                <li><a class="dropdown-item" href="#">Edit</a></li>
-                <li><a class="dropdown-item" href="#">Delete</a></li>
-              </ul>
-            </div>
-          </li>
-          <li class="d-flex justify-content-between align-items-start">
-            <div>
-              <div class="fw-semibold">Student joined class</div>
-              <small class="text-muted">1 day ago</small>
-            </div>
-            <div class="dropdown">
-              <button class="btn btn-sm btn-light border-0" data-bs-toggle="dropdown">
-                <i class="bi bi-three-dots-vertical"></i>
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#">View</a></li>
-                <li><a class="dropdown-item" href="#">Edit</a></li>
-                <li><a class="dropdown-item" href="#">Delete</a></li>
-              </ul>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
 
+      <!-- Action Buttons -->
+      <div class="d-flex justify-content-end gap-2 mb-5">
+        <button type="reset" class="btn btn-outline-secondary">Reset</button>
+        <button type="submit" name="save_changes" class="btn btn-primary">Save Changes</button>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="alert alert-danger border-0">
+        <h6 class="fw-bold">Danger Zone</h6>
+        <p class="small mb-3">These actions cannot be undone. Please proceed with caution.</p>
+        <div class="d-flex gap-2">
+          <button type="submit" name="delete_account" class="btn btn-danger">Delete Account</button>
+          <button type="submit" name="clear_data" class="btn btn-outline-danger">Clear All Data</button>
+        </div>
+      </div>
+    </form>
   </main>
 
-  <script>
-    function toggleSidebar() {  
-      document.getElementById('sidebar').classList.toggle('hide');
-    }
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
