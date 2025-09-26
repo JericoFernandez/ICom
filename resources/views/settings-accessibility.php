@@ -25,55 +25,51 @@
 
     <!-- Main Content -->
         <main class="content">
-        
-        <div class="flex-grow-1">
-    <h3 class="fw-bold mb-3">Accessibility</h3>
-    <p class="text-muted mb-4">Customize accessibility features for optimal learning</p>
+            <div class="flex-grow-1">
+                <h3 class="fw-bold mb-3">Accessibility</h3>
+                <p class="text-muted mb-4">Customize accessibility features for optimal learning</p>
 
-    <!-- Accessibility Toggles -->
-    <div class="setting-item">
-      <div>
-        <h6>Auto-Generated Captions <span class="badge-enabled">ENABLED</span></h6>
-        <small>Automatically display captions for all video content</small>
-      </div>
-      <div class="form-check form-switch">
-        <input class="form-check-input" type="checkbox" checked>
-      </div>
-    </div>
+                <!-- Accessibility Toggles -->
+                <div class="setting-item">
+                    <div>
+                        <h6>Auto-Generated Captions <span class="badge-enabled">ENABLED</span></h6>
+                        <small>Automatically display captions for all video content</small>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" checked>
+                    </div>
+                </div>
 
-    <div class="setting-item">
-      <div>
-        <h6>Gesture Descriptions</h6>
-        <small>Show detailed text descriptions of sign language gestures</small>
-      </div>
-      <div class="form-check form-switch">
-        <input class="form-check-input" type="checkbox" checked>
-      </div>
-    </div>
+                <div class="setting-item">
+                    <div>
+                        <h6>Gesture Descriptions</h6>
+                        <small>Show detailed text descriptions of sign language gestures</small>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" checked>
+                    </div>
+                </div>
 
-    <div class="setting-item">
-      <div>
-        <h6>High Contrast Mode</h6>
-        <small>Increase contrast for better visibility</small>
-      </div>
-      <div class="form-check form-switch">
-        <input class="form-check-input" type="checkbox">
-      </div>
-    </div>
+                <div class="setting-item">
+                    <div>
+                        <h6>High Contrast Mode</h6>
+                        <small>Increase contrast for better visibility</small>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox">
+                    </div>
+                </div>
 
-    <div class="setting-item">
-      <div>
-        <h6>Screen Reader Compatibility</h6>
-        <small>Optimize interface for screen reading software</small>
-      </div>
-      <div class="form-check form-switch">
-        <input class="form-check-input" type="checkbox" checked>
-      </div>
-    </div>
-
-  </div>
-</div>
-
+                <div class="setting-item">
+                    <div>
+                        <h6>Screen Reader Compatibility</h6>
+                        <small>Optimize interface for screen reading software</small>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" checked>
+                    </div>
+                </div>
+            </div>
         </main>
 
     <script>

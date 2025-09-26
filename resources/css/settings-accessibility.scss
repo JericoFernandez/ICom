@@ -98,27 +98,30 @@ body {
 }
 
 .setting-item {
-      background: #fff;
-      border-radius: .75rem;
-      padding: 1rem 1.25rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: .75rem;
-      border: 1px solid #e9ecef;
-    }
-    .setting-item h6 {
-      margin: 0;
-      font-weight: 600;
-    }
-    .setting-item small {
-      color: #6c757d;
-    }
-    .badge-enabled {
-      background-color: #d1e7dd;
-      color: #0f5132;
-      font-size: 0.75rem;
-      padding: 0.25rem .5rem;
-      border-radius: .375rem;
-      margin-left: .5rem;
-    }
+    background: #fff;
+    border-radius: .75rem;
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .75rem;
+    border: 1px solid #e9ecef;
+}
+
+.setting-item h6 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.setting-item small {
+    color: #6c757d;
+}
+
+.badge-enabled {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    font-size: 0.75rem;
+    padding: 0.25rem .5rem;
+    border-radius: .375rem;
+    margin-left: .5rem;
+}
