@@ -31,53 +31,51 @@
             <div>
                 <h2 class="fw-bold mb-2">Learning Materials</h2>
                 <p class="text-muted mb-0">
-                    Manage your accessible learning materials with advanced analytics and optimization features for sign language education.
+                    Manage your accessible learning materials with advanced analytics and optimization features for </br> sign language education.
                 </p>
             </div>
             <button class="btn btn-primary"><i class="bi bi-upload me-2"></i> Publish Material</button>
         </div>
 
         <!-- Search & Filters Card -->
-<div class="card shadow-sm border-0 mb-4">
-    <div class="card-body d-flex flex-wrap gap-3 align-items-end">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body d-flex flex-wrap gap-3 align-items-end">
 
-        <!-- Search Input with Button -->
-        <div class="flex-grow-1 d-flex align-items-center">
-            <input type="text" id="searchMaterial" class="form-control me-2" placeholder="Search by title or type">
-            <button class="btn btn-primary" type="button" id="searchBtn">
-                Search
-            </button>
+                <!-- Search Input with Button -->
+                <div class="flex-grow-1 d-flex align-items-center">
+                    <input type="text" id="searchMaterial" class="form-control me-2" placeholder="Search by title or type">
+                    <button class="btn btn-primary" type="button" id="searchBtn">
+                        Search
+                    </button>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex-grow-1">
+                    <ul class="nav filter-tabs d-flex flex-row flex-wrap gap-2 justify-content-center">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-filter="all">All (12)</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-filter="videos">Videos (5)</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-filter="images">Images (3)</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-filter="pdfs">PDFs (4)</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Mobile/Desktop Burger Button -->
+                <div class="d-flex align-items-end">
+                    <button class="btn btn-outline-secondary">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+
+            </div>
         </div>
-
-
-        <!-- Filter Tabs -->
-        <div class="flex-grow-1">
-            <ul class="nav filter-tabs d-flex flex-row flex-wrap gap-2 justify-content-center">
-                <li class="nav-item">
-                    <a class="nav-link active" href="#" data-filter="all">All (12)</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" data-filter="videos">Videos (5)</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" data-filter="images">Images (3)</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" data-filter="pdfs">PDFs (4)</a>
-                </li>
-            </ul>
-        </div>
-
-        <!-- Mobile/Desktop Burger Button -->
-        <div class="d-flex align-items-end">
-            <button class="btn btn-outline-secondary">
-                <i class="bi bi-list"></i>
-            </button>
-        </div>
-
-    </div>
-</div>
-
 
         <!-- Recently Added Section -->
         <div class="mb-4">
