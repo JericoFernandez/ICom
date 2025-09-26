@@ -1,0 +1,124 @@
+// Custom.scss
+// Option A: Include all of Bootstrap
+
+// Include any default variable overrides here (though functions won’t be available)
+
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+// Then add additional custom code here
+body {
+    background-color: #f8f9fa;
+}
+
+.sidebar {
+    width:260px;
+    min-height:100vh;
+    background:#fff;
+    border-right:1px solid #e5e7eb;
+    padding:1.5rem 1rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1045;
+    transition: transform .3s ease-in-out;
+}
+
+.sidebar.hide {
+    transform: translateX(-100%);
+}
+
+@media (min-width: 992px) {
+    .sidebar {
+        transform: none !important; 
+    } 
+}
+
+.brand {
+    font-weight:700;
+    color:#1976d2;
+    font-size:1.3rem;
+}
+
+.pro-badge {
+    background:#e0f2fe;
+    color:#0284c7;
+    font-size:.7rem;
+    padding:2px 6px;
+    border-radius:8px;
+    margin-left:4px;
+}
+
+.profile {
+    margin:1.2rem 0;
+}
+
+.avatar {
+    width:46px; height:46px;
+    border-radius:50%;
+    background:#334155; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:600; font-size:1rem;
+}
+
+.nav-section {
+    margin-top:2rem;
+}
+
+.nav-section h6 {
+    font-size:.75rem; font-weight:600;
+    color:#6b7280; margin-bottom:.5rem;
+    text-transform:uppercase;
+}
+
+.nav-link {
+    color:#374151;
+    font-weight:500;
+    border-radius:8px;
+}
+
+.nav-link.active, .nav-link:hover {
+    background:#f3f4f6;
+    color:#1976d2;
+}
+
+.content {
+    padding:2rem;
+    margin-left:260px;
+    transition:
+    margin .3s;
+}
+
+@media (max-width: 991.98px) {
+    .content {
+        margin-left:0;
+    }
+}
+
+.setting-item {
+      background: #fff;
+      border-radius: .75rem;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: .75rem;
+      border: 1px solid #e9ecef;
+    }
+    .setting-item h6 {
+      margin: 0;
+      font-weight: 600;
+    }
+    .setting-item small {
+      color: #6c757d;
+    }
+    .badge-enabled {
+      background-color: #d1e7dd;
+      color: #0f5132;
+      font-size: 0.75rem;
+      padding: 0.25rem .5rem;
+      border-radius: .375rem;
+      margin-left: .5rem;
+    }
