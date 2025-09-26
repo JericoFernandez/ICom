@@ -9,7 +9,7 @@ function renderSidebar($activePage = '') {
     // Account Section (Settings will have sub-items)
     $navAccount = [
         ['label' => 'Account', 'href' => 'profile-settings.php'],
-        ['label' => 'Notification', 'href' => 'settings-notification.php'],
+        ['label' => 'Accessibility', 'href' => 'settings-accessibility.php'],
         ['label' => 'Privacy & Security', 'href' => 'settings-privacy.php'],
         ['label' => 'Subscription', 'href' => 'settings-subscription.php'],
     ];
