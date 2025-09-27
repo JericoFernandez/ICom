@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/gesture.scss">
+    <title>Student Dashboard</title>
+</head>
+<body>
+    <div class="container py-4">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <a href="student-dashboard.html" class="text-decoration-none"><i class="bi bi-arrow-left me-2"></i> Back to Learning</a>
+                <h3 class="mt-2 mb-0"><i class="bi bi-hand-index-thumb me-2"></i> Gesture Recognition Studio</h3>
+                <p class="text-muted">Practice sign language and convert gestures to speech</p>
+            </div>
+            <div>
+                <button class="btn btn-outline-primary me-2">Free Practice</button>
+                <button class="btn btn-primary">Guided Practice</button>
+            </div>
+        </div>
+
+        <!-- Camera + Results -->
+        <div class="row g-4 mb-4">
+            <!-- Camera Feed -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white fw-bold">
+                        <i class="bi bi-camera-video me-2"></i> Camera Feed
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="position-relative rounded overflow-hidden ratio ratio-16x9 mb-3" style="max-width: 420px; margin: 0 auto;">
+                            <video id="camera" autoplay playsinline muted class="w-100 h-100 d-none object-fit-cover rounded"></video>
+                                <div id="placeholder" class="d-flex flex-column justify-content-center align-items-center bg-dark text-white w-100 h-100">
+                                <i class="bi bi-camera-video display-5 mb-2"></i>
+                                <p class="mb-0 small">Camera will activate when recording starts</p>
+                            </div>
+                            <span id="recBadge" class="rec-badge d-none text-danger">● REC</span>
+                        </div>
+                        <button id="startBtn" class="btn btn-primary w-100">
+                            <i class="bi bi-play-circle me-2"></i> Start Recording
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recognition Results -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-white fw-bold">
+                        <i class="bi bi-soundwave me-2"></i> Recognition Results
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-2"><strong>Recognized Text:</strong></p>
+                        <div class="p-3 bg-light rounded mb-3">
+                            <p class="mb-1">Good morning</p>
+                            <small class="text-warning"><i class="bi bi-exclamation-triangle me-1"></i> Confidence: 63%</small>
+                        </div>
+                        <p class="mb-1">Confidence Level</p>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: 63%;">63%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practice Section -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white fw-bold">
+                <i class="bi bi-list-check me-2"></i> Practice Mode
+            </div>
+            <div class="card-body">
+                <p class="mb-1"><strong>Practice Word:</strong></p>
+                <div class="p-3 bg-primary bg-opacity-10 rounded mb-3">
+                    <h4 class="text-primary mb-1">Hello</h4>
+                    <small class="text-muted">Score: 2 / 5 attempts</small>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-success flex-fill"><i class="bi bi-check-circle me-2"></i> Check Answer</button>
+                    <button class="btn btn-outline-secondary"><i class="bi bi-arrow-repeat me-2"></i> Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-bold">
+                <i class="bi bi-gear me-2"></i> Tips for Better Recognition
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <h6 class="fw-bold">Camera Setup</h6>
+                        <ul class="text-muted small mb-0">
+                            <li>Ensure good lighting</li>
+                            <li>Keep hands visible in frame</li>
+                            <li>Maintain steady positioning</li>
+                            <li>Use contrasting background</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">Sign Language Tips</h6>
+                        <ul class="text-muted small mb-0">
+                            <li>Make clear, deliberate gestures</li>
+                            <li>Maintain consistent speed</li>
+                            <li>Practice common phrases first</li>
+                            <li>Use facial expressions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const startBtn = document.getElementById("startBtn");
+        const video = document.getElementById("camera");
+        const placeholder = document.getElementById("placeholder");
+        const recBadge = document.getElementById("recBadge");
+        let stream = null;
+
+        startBtn.addEventListener("click", async () => {
+            if (!stream) {
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    video.srcObject = stream;
+                    video.classList.remove("d-none");
+                    placeholder.classList.add("d-none");
+                    recBadge.classList.remove("d-none");
+                    startBtn.innerHTML = '<i class="bi bi-stop-circle me-2"></i> Stop Recording';
+                    startBtn.classList.replace("btn-primary", "btn-danger");
+                } catch (err) {
+                    alert("Camera access denied or not available");
+                }
+            } else {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+                video.classList.add("d-none");
+                placeholder.classList.remove("d-none");
+                recBadge.classList.add("d-none");
+                startBtn.innerHTML = '<i class="bi bi-play-circle me-2"></i> Start Recording';
+                startBtn.classList.replace("btn-danger", "btn-primary");
+            }
+        });
+    </script>
+
+    <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

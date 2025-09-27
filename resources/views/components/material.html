@@ -1,0 +1,74 @@
+<!-- Create Material Modal -->
+<div class="modal fade" id="createMaterialModal" tabindex="-1" aria-labelledby="createMaterialLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content rounded-3 shadow">
+            <div class="modal-header border-0">
+                <div>
+                    <h5 class="modal-title fw-bold" id="createMaterialLabel">Create Learning Material</h5>
+                    <p class="text-muted small mb-0">Add new educational content for your students</p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="materialForm" enctype="multipart/form-data">
+                    <!-- Title -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" name="title" placeholder="Enter material title..." required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+                        <textarea class="form-control" name="description" rows="2" placeholder="Describe what students will learn..." required></textarea>
+                    </div>
+
+                    <!-- Material Type -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Material Type <span class="text-danger">*</span></label>
+                        <select class="form-select" name="type" required>
+                            <option value="document">Text Document</option>
+                            <option value="video">Video</option>
+                            <option value="image">Image</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Content <span class="text-danger">*</span></label>
+                        <textarea class="form-control" name="content" rows="3" placeholder="Enter the main content or provide a link to the material..." required></textarea>
+                    </div>
+
+                    <!-- Upload Box -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Upload File</label>
+                        <div id="uploadBox" class="border rounded d-flex flex-column align-items-center justify-content-center py-4 text-muted text-center"
+                            style="border-style: dashed; cursor: pointer;">
+                            <i class="bi bi-upload fs-2 mb-2"></i>
+                            <p class="mb-0 small">Click to upload or drag and drop</p>
+                            <small class="text-muted">PDF, DOC, MP4, JPG, PNG (MAX. 10MB)</small>
+                            <input type="file" id="fileInput" name="file" class="d-none" accept=".pdf,.doc,.docx,.mp4,.jpg,.jpeg,.png">
+                        </div>
+                        <div id="fileName" class="small mt-2 text-success fw-semibold"></div>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tags</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="tags" placeholder="Add tags...">
+                            <button class="btn btn-outline-secondary" type="button"><i class="bi bi-plus"></i></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer border-0">
+                <button type="submit" form="materialForm" class="btn btn-primary px-4">Create Material</button>
+                <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Save as Draft</button>
+            </div>
+        </div>
+    </div>
+</div>

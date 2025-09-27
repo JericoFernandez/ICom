@@ -1,0 +1,115 @@
+// Custom.scss
+// Option A: Include all of Bootstrap
+
+// Include any default variable overrides here (though functions won’t be available)
+
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+// Then add additional custom code here
+body {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    margin:0;
+    background: linear-gradient(135deg, #C9E3FF 0%, #7FB2E7 50%, #3580CF 100%);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.auth-card {
+    width: 520px;
+    border-radius: 18px;
+    background: #ffffff;
+    padding: 34px 36px;
+    box-shadow: 0 18px 40px rgba(14,30,60,0.12);
+}
+
+.brand-title { 
+    color:#1976d2;
+    font-weight:700;
+    font-size:1.6rem;
+    margin-bottom:6px;
+}
+
+.brand-sub { 
+    color:#7b8794;
+    font-size:.85rem;
+    margin-bottom:18px
+}
+
+.toggle-tabs {
+    display:inline-flex;
+    background:#eef3f7;
+    padding:6px;
+    border-radius:12px;
+    gap:6px;
+    margin:10px auto 22px;
+}
+
+.toggle-tabs .nav-link {
+    padding:8px 30px;
+    border-radius:9px;
+    font-weight:600;
+    color:#6c757d;
+    text-decoration:none;
+    transition:.18s;
+}
+
+.toggle-tabs .nav-link.active {
+    background:#fff;
+    color:#1976d2;
+    box-shadow:0 10px 22px rgba(13,110,253,0.12);
+}
+
+.form-control {
+    border-radius:8px;
+    padding:0.7rem 0.9rem;
+}
+
+.input-group-text {
+    border-radius:8px 0 0 8px;
+    background:#f6f7f9;
+    border-right:0;
+}
+
+.input-group .form-control {
+    border-left:0;
+    border-radius:0 8px 8px 0;
+}
+
+.btn-sign {
+    border-radius:10px;
+    padding:0.75rem;
+    font-weight:600;
+}
+
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+
+.role-option {
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.2s ease-in-out;
+}
+
+.role-option i {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 6px;
+    color: #3580CF;
+}
+
+.role-option:hover {
+    border-color: #3580CF;
+    box-shadow: 0 0 6px rgba(53,128,207,0.25);
+}
+
+.btn-check:checked + .role-option {
+    border-color: #3580CF;
+    background: #f0f6ff;
+    box-shadow: 0 0 10px rgba(53,128,207,0.3);
+}
