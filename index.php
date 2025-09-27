@@ -11,7 +11,7 @@
 <body>
   <main class="auth-card mx-1 my-4">
     <div class="text-center">
-      <div class="brand-title">Icom</div>
+      <div class="brand-title">Name Here</div>
       <div class="brand-sub">Connect Through Understanding</div>
 
       <!-- Tabs -->
@@ -39,5 +39,7 @@
     });
   </script>
   <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../db_connector/signup.js"></script>
+<script src="../../db_connector/signin.js"></script>
 </body>
 </html>
