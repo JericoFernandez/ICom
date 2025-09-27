@@ -36,12 +36,10 @@
         localStorage.setItem("is_professional", data.is_professional);
 
         if(data.is_professional){
-
-            alert("Successfully log as Professional");
+            window.location.href = "resources/views/professor-dashboard.php";
             //handle here the screen navigation for professional
         }else{
              alert("Successfully log as User");
-            //handle here the screen navigation for student/user
         }
 
         loginForm.reset();
