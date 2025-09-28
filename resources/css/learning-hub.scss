@@ -1,0 +1,211 @@
+// Custom.scss
+// Option A: Include all of Bootstrap
+
+// Include any default variable overrides here (though functions won’t be available)
+
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+// Then add additional custom code here
+body {
+    background:#f9fafb;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+.sidebar {
+    width:260px;
+    min-height:100vh;
+    background:#fff;
+    border-right:1px solid #e5e7eb;
+    padding:1.5rem 1rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1045;
+    transition: transform .3s ease-in-out;
+}
+
+.sidebar.hide {
+    transform: translateX(-100%);
+}
+
+@media (min-width: 992px) {
+    .sidebar {
+        transform: none !important; 
+    } 
+}
+
+.brand {
+    font-weight:700;
+    color:#1976d2;
+    font-size:1.3rem;
+}
+
+.pro-badge {
+    background:#e0f2fe;
+    color:#0284c7;
+    font-size:.7rem;
+    padding:2px 6px;
+    border-radius:8px;
+    margin-left:4px;
+}
+
+.profile {
+    margin:1.2rem 0;
+}
+
+.avatar {
+    width:46px; height:46px;
+    border-radius:50%;
+    background:#334155; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:600; font-size:1rem;
+}
+
+.nav-section {
+    margin-top:2rem;
+}
+
+.nav-section h6 {
+    font-size:.75rem; font-weight:600;
+    color:#6b7280; margin-bottom:.5rem;
+    text-transform:uppercase;
+}
+
+.nav-link {
+    color:#374151;
+    font-weight:500;
+    border-radius:8px;
+}
+
+.nav-link.active, .nav-link:hover {
+    background:#f3f4f6;
+    color:#1976d2;
+}
+
+.content {
+    padding:2rem;
+    margin-left:260px;
+    transition:
+    margin .3s;
+}
+
+@media (max-width: 991.98px) {
+    .content {
+        margin-left:0;
+    }
+}
+
+.filter-tabs {
+    border-bottom: none;
+}
+
+.filter-tabs .nav-link {
+    border: none;
+    color: #6c757d;
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border-radius: 0;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+    margin-bottom: 0;
+}
+
+.filter-tabs .nav-link:hover {
+    color: #495057;
+    border-bottom-color: #dee2e6;
+}
+
+.filter-tabs .nav-link.active {
+    background: transparent;
+    color: #1976d2;
+    border-bottom-color: #1976d2;
+    font-weight: 600;
+}
+
+
+.search-container {
+    position: relative;
+}
+
+.search-container .form-control {
+    padding-left: 2.5rem;
+}
+
+.search-container .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar.hide {
+        transform: translateX(-100%);
+        }
+}
+
+.material-card {
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.material-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.material-thumbnail {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.published-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #28a745;
+    color: white;
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #495057;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    text-transform: uppercase;
+}
+
+.btn-edit {
+    background: #6f42c1;
+    border: none;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.btn-edit:hover {
+    background: #5a2d91;
+    color: white;
+}
