@@ -1,159 +1,167 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Learning Hub</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gesture Recognition Studio</title>
+  <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <style>
+  .camera-box {
+  background-color: #1c2230;
+  border-radius: 12px;
+  min-height: 300px;     /* fixes height for both video & placeholder */
+  overflow: hidden;
+  color: #adb5bd;
+}
 
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+.camera-box video {
+  object-fit: cover;     /* makes video fill like placeholder */
+}
+
+</style>
+
 </head>
-<body class="bg-light">
-
-<div class="d-flex">
-  <!-- Sidebar -->
-  <div class="bg-white border-end vh-100 p-3" style="width: 250px;">
-    <div class="d-flex align-items-center mb-4">
-      <span class="fs-4 fw-bold text-primary">Icom</span>
-      <span class="badge bg-primary ms-2">PRO</span>
-    </div>
-
-    <!-- Profile -->
-    <div class="d-flex align-items-center mb-4">
-      <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center me-2" style="width:40px; height:40px;">JS</div>
-      <div>
-        <div class="fw-semibold">Jacky Sangrones</div>
-        <small class="text-muted">Professional Teacher</small>
-      </div>
-    </div>
-
-    <!-- Nav -->
-    <h6 class="text-muted text-uppercase small mb-2">Main</h6>
-    <ul class="nav flex-column mb-3">
-      <li class="nav-item">
-        <a href="#" class="nav-link text-dark"><i class="bi bi-bar-chart me-2"></i> Dashboard</a>
-      </li>
-      <li class="nav-item">
-        <a href="#" class="nav-link active bg-light fw-semibold"><i class="bi bi-collection me-2"></i> Learning Hub</a>
-      </li>
-    </ul>
-
-    <h6 class="text-muted text-uppercase small mb-2">Account</h6>
-    <ul class="nav flex-column mb-3">
-      <li class="nav-item">
-        <a href="#" class="nav-link text-dark"><i class="bi bi-gear me-2"></i> Settings</a>
-      </li>
-      <li class="nav-item">
-        <a href="#" class="nav-link text-dark"><i class="bi bi-question-circle me-2 text-danger"></i> Help & Support</a>
-      </li>
-    </ul>
-
-    <a href="#" class="btn btn-outline-secondary w-100"><i class="bi bi-box-arrow-right me-2"></i> Sign out</a>
-  </div>
-
-  <!-- Main Content -->
-  <div class="flex-grow-1 p-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h3 class="fw-bold">Learning Hub</h3>
-      <button class="btn btn-info text-white"><i class="bi bi-play-circle me-1"></i> Start Practice</button>
-    </div>
-    <p class="text-muted">Access videos, images, PDFs and practice sign language.</p>
-
-    <!-- Search -->
-    <div class="d-flex mb-3 gap-2">
-      <input type="text" class="form-control" placeholder="Search a content...">
-      <button class="btn btn-primary">Search</button>
-    </div>
-
-    <!-- Filters -->
-    <div class="d-flex gap-2 mb-4 flex-wrap">
-      <button class="btn btn-outline-primary active">All (23)</button>
-      <button class="btn btn-outline-primary">Videos (12)</button>
-      <button class="btn btn-outline-primary">Images (8)</button>
-      <button class="btn btn-outline-primary">PDFs (8)</button>
-      <button class="btn btn-outline-secondary"><i class="bi bi-list"></i></button>
-    </div>
-
-    <!-- All Materials -->
-    <h5 class="fw-semibold mb-3">All Materials</h5>
-    <div class="row g-3">
-      <!-- Card -->
-      <div class="col-md-4">
-        <div class="card shadow-sm border-0">
-          <!-- Image Placeholder -->
-          <img src="https://via.placeholder.com/400x200?text=Material+Preview" class="card-img-top" alt="Preview">
-          <div class="card-body">
-            <span class="badge bg-success float-end">Published</span>
-            <h6 class="fw-semibold">Advanced ASL Grammar Structures</h6>
-            <div class="text-muted small mb-2"><i class="bi bi-camera-video me-1"></i> Video · 24 min · 2 days ago</div>
-            <div class="d-flex justify-content-between small text-muted mb-3">
-              <span><i class="bi bi-eye me-1"></i>156 Views</span>
-              <span><i class="bi bi-check2-circle me-1"></i>87% Completion</span>
-              <span><i class="bi bi-star-fill text-warning me-1"></i>4.8</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <div class="d-flex gap-2">
-                <button class="btn btn-sm btn-primary">Edit</button>
-                <button class="btn btn-sm btn-outline-secondary">Copy</button>
-              </div>
-              <button class="btn btn-sm btn-outline-secondary">Share</button>
-            </div>
-          </div>
+<body>
+  <div class="container py-4">
+    <!-- Header row -->
+    <div class="mb-4">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between text-center text-md-start gap-2">
+        <div>
+          <a href="learning-hub.php" class="text-decoration-none text-primary fw-semibold">
+            <i class="bi bi-arrow-left"></i> Back to Learning Hub
+          </a>
         </div>
-      </div>
-
-      <!-- Another Card -->
-      <div class="col-md-4">
-        <div class="card shadow-sm border-0">
-          <img src="https://via.placeholder.com/400x200?text=Material+Preview" class="card-img-top" alt="Preview">
-          <div class="card-body">
-            <span class="badge bg-success float-end">Published</span>
-            <h6 class="fw-semibold">Fingerspelling Speed Practice</h6>
-            <div class="text-muted small mb-2"><i class="bi bi-camera-video me-1"></i> Video · 24 min · 2 days ago</div>
-            <div class="d-flex justify-content-between small text-muted mb-3">
-              <span><i class="bi bi-eye me-1"></i>1 Views</span>
-              <span><i class="bi bi-check2-circle me-1"></i>87% Completion</span>
-              <span><i class="bi bi-star text-muted me-1"></i>-</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <div class="d-flex gap-2">
-                <button class="btn btn-sm btn-primary">Edit</button>
-                <button class="btn btn-sm btn-outline-secondary">Copy</button>
-              </div>
-              <button class="btn btn-sm btn-outline-secondary">Share</button>
-            </div>
-          </div>
+        <div>
+          <h4 class="fw-bold mb-0">Gesture Recognition Studio</h4>
+          <small class="text-muted">Practice sign language and convert gestures to speech</small>
         </div>
+        <div class="d-none d-md-block" style="width: 180px;"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Left content -->
+      <div class="col-lg-8">
+        <!-- Camera -->
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-body">
+    <h6 class="fw-bold mb-3">Camera</h6>
+
+    <div class="camera-box position-relative">
+      <!-- Video -->
+      <video id="camera" class="d-none w-100 h-100 position-absolute top-0 start-0" autoplay playsinline></video>
+
+      <!-- Placeholder -->
+      <div id="placeholder" class="d-flex flex-column justify-content-center align-items-center text-center w-100 h-100 position-absolute top-0 start-0">
+        <i class="bi bi-camera-video-off fs-1 mb-2"></i>
+        <p class="mb-1">Camera Access Required</p>
+        <small>
+          Allow camera access to start recording your sign language practice session.<br>
+          Your recording is used only during the session and will not be saved.
+        </small>
       </div>
 
-      <!-- PDF Card -->
-      <div class="col-md-4">
-        <div class="card shadow-sm border-0">
-          <img src="https://via.placeholder.com/400x200?text=PDF+Preview" class="card-img-top" alt="Preview">
-          <div class="card-body">
-            <span class="badge bg-success float-end">Published</span>
-            <h6 class="fw-semibold">Advanced ASL Grammar Structures</h6>
-            <div class="text-muted small mb-2"><i class="bi bi-file-earmark-pdf me-1"></i> PDF · 24 pages · 2 days ago</div>
-            <div class="d-flex justify-content-between small text-muted mb-3">
-              <span><i class="bi bi-download me-1"></i>203 Downloads</span>
-            </div>
-            <div class="d-flex justify-content-between">
-              <div class="d-flex gap-2">
-                <button class="btn btn-sm btn-primary">Edit</button>
-                <button class="btn btn-sm btn-outline-secondary">Copy</button>
-              </div>
-              <button class="btn btn-sm btn-outline-secondary">Share</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <!-- Recording badge -->
+      <span id="recBadge" class="badge bg-danger position-absolute top-0 end-0 m-2 d-none">
+        <i class="bi bi-dot"></i> Recording
+      </span>
+    </div>
 
+    <div class="d-grid mt-3">
+      <button id="startBtn" class="btn btn-primary btn-lg">
+        <i class="bi bi-play-circle me-2"></i> Start Recording
+      </button>
     </div>
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+        <!-- Recognition Results -->
+        <div class="card shadow-sm border-0 recognition-card">
+          <div class="card-body">
+            <h6 class="fw-bold mb-2">Recognition Results</h6>
+            <p class="mb-1"><span class="fw-semibold">Good morning</span></p>
+            <div class="d-flex align-items-center">
+              <small class="me-2">Confidence: 85%</small>
+              <div class="progress flex-grow-1" style="height: 8px;">
+                <div class="progress-bar bg-primary" style="width: 85%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right sidebar -->
+      <div class="col-lg-4 divider-col ps-lg-4 mt-4 mt-lg-0">
+        <!-- Progress bar above Ready to Start -->
+        <div class="progress mb-2" style="height: 4px;">
+          <div class="progress-bar bg-primary" style="width: 0%;"></div>
+        </div>
+        <div class="mb-3 text-muted text-center small text-end">Ready to start</div>
+
+        <!-- Practice Guide -->
+        <h6 class="fw-bold mb-3">Practice Guide</h6>
+        <div class="practice-guide">
+          <div class="step"><span class="fw-bold me-2">1.</span>Enable your camera and check positioning</div>
+          <div class="step"><span class="fw-bold me-2">2.</span>Click record when ready to practice</div>
+          <div class="step"><span class="fw-bold me-2">3.</span>Practice your signs clearly and slowly</div>
+        </div>
+
+        <!-- Practice Tips -->
+        <h6 class="fw-bold mt-4 mb-3">Practice Tips</h6>
+        <div class="practice-tips">
+          <div class="tip">Position yourself centered in the camera frame with good lighting</div>
+          <div class="tip">Keep your hands visible and move slowly for clear recognition</div>
+          <div class="tip">Include facial expressions – they’re essential in ASL</div>
+          <div class="tip">Practice multiple times to improve accuracy</div>
+        </div>
+
+        <!-- Session Info -->
+        <div class="card shadow-sm border-0 mt-4">
+          <div class="card-body small">
+            <p class="mb-1"><strong>Session Time:</strong> 00:00</p>
+            <p class="mb-1"><strong>Quality:</strong> 720p HD</p>
+            <p class="mb-1"><strong>Recognition:</strong> AI Enabled</p>
+            <p class="mb-0"><strong>Storage:</strong> Local Only</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const video = document.getElementById("camera");
+    const placeholder = document.getElementById("placeholder");
+    const recBadge = document.getElementById("recBadge");
+    let stream = null;
+
+    startBtn.addEventListener("click", async () => {
+      if (!stream) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ video: true });
+          video.srcObject = stream;
+          video.classList.remove("d-none");
+          placeholder.classList.add("d-none");
+          recBadge.classList.remove("d-none");
+          startBtn.innerHTML = '<i class="bi bi-stop-circle me-2"></i> Stop Recording';
+          startBtn.classList.replace("btn-primary", "btn-danger");
+        } catch (err) {
+          alert("Camera access denied or not available");
+        }
+      } else {
+        stream.getTracks().forEach(track => track.stop());
+        stream = null;
+        video.classList.add("d-none");
+        placeholder.classList.remove("d-none");
+        recBadge.classList.add("d-none");
+        startBtn.innerHTML = '<i class="bi bi-play-circle me-2"></i> Start Recording';
+        startBtn.classList.replace("btn-danger", "btn-primary");
+      }
+    });
+  </script>
 </body>
 </html>
