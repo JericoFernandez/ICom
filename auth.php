@@ -39,5 +39,7 @@
     });
   </script>
   <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../db_connector/signup.js"></script>
+<script src="../../db_connector/signin.js"></script>
 </body>
 </html>
