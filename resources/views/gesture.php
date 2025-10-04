@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../css/gesture.scss">
+    <link rel="stylesheet" href="../css/gesture.css">
     <title>Gesture Recognition Studio</title>
 </head>
 <body>
@@ -43,7 +43,11 @@
 
                         <div class="camera-box position-relative">
                             <!-- Video -->
-                            <video id="camera" class="d-none w-100 h-100 position-absolute top-0 start-0" autoplay playsinline></video>
+                            <video id="camera" 
+       class="d-none w-100 h-100 position-absolute top-0 start-0" 
+       autoplay 
+       playsinline
+       style="transform: scaleX(-1); object-fit: cover;"></video>
 
                             <!-- Placeholder -->
                             <div id="placeholder" class="d-flex flex-column justify-content-center align-items-center text-center w-100 h-100 position-absolute top-0 start-0">
@@ -73,11 +77,16 @@
                 <div class="card shadow-sm border-0 recognition-card">
                     <div class="card-body">
                         <h6 class="fw-bold mb-2">Recognition Results</h6>
-                        <p class="mb-1"><span class="fw-semibold">Good morning</span></p>
+
+                        <!-- Placeholder text that JS will update -->
+                         <p class="mb-1">
+                          <span id="resultText" class="fw-semibold">Waiting...</span>
+                         </p>
+
                         <div class="d-flex align-items-center">
-                            <small class="me-2">Confidence: 85%</small>
+                             <small id="confidenceText" class="me-2">Confidence: 0%</small>
                             <div class="progress flex-grow-1" style="height: 8px;">
-                                <div class="progress-bar bg-primary" style="width: 85%"></div>
+                                <div id="confidenceBar" class="progress-bar bg-primary" style="width: 0%"></div>
                             </div>
                         </div>
                     </div>
@@ -122,40 +131,8 @@
             </div>
         </div>
     </div>
-
     <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        const startBtn = document.getElementById("startBtn");
-        const video = document.getElementById("camera");
-        const placeholder = document.getElementById("placeholder");
-        const recBadge = document.getElementById("recBadge");
-        let stream = null;
-
-        startBtn.addEventListener("click", async () => {
-            if (!stream) {
-                try {
-                    stream = await navigator.mediaDevices.getUserMedia({ video: true });
-                    video.srcObject = stream;
-                    video.classList.remove("d-none");
-                    placeholder.classList.add("d-none");
-                    recBadge.classList.remove("d-none");
-                    startBtn.innerHTML = '<i class="bi bi-stop-circle me-2"></i> Stop Recording';
-                    startBtn.classList.replace("btn-primary", "btn-danger");
-                } catch (err) {
-                    alert("Camera access denied or not available");
-                }
-            } else {
-                stream.getTracks().forEach(track => track.stop());
-                stream = null;
-                video.classList.add("d-none");
-                placeholder.classList.remove("d-none");
-                recBadge.classList.add("d-none");
-                startBtn.innerHTML = '<i class="bi bi-play-circle me-2"></i> Start Recording';
-                startBtn.classList.replace("btn-danger", "btn-primary");
-            }
-        });
-    </script>
-
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../db_connector/gesture.js"></script>
 </body>
 </html>

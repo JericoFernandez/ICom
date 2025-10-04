@@ -19,6 +19,7 @@ body {
 }
 
 .camera-box video {
+    transform: scaleX(-1);
     object-fit: cover;
 }
 

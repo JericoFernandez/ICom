@@ -39,7 +39,7 @@
             window.location.href = "resources/views/professor-dashboard.php";
             //handle here the screen navigation for professional
         }else{
-             alert("Successfully log as User");
+            window.location.href = "resources/views/student-dashboard.html";
         }
 
         loginForm.reset();
