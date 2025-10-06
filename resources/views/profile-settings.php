@@ -36,7 +36,7 @@
                     <div class="d-flex align-items-center">
 
                         <!-- Avatar Preview -->
-                        <div class="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center me-3"
+                        <div id="avatarPreview" class="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center me-3"
                             style="width:60px;height:60px;">
                             JS
                         </div>
@@ -90,7 +90,7 @@
                 <!-- Action Buttons -->
                 <div class="d-flex justify-content-end gap-2 mb-5">
                     <button type="reset" class="btn btn-outline-secondary">Reset</button>
-                    <button type="submit" name="save_changes" class="btn btn-primary">Save Changes</button>
+                    <button type="submit" id="saveChanges"  name="save_changes" class="btn btn-primary">Save Changes</button>
                 </div>
 
                 <!-- Danger Zone -->
@@ -114,5 +114,6 @@
         }
     </script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../db_connector/profile.js"></script>
 </body>
 </html> 
