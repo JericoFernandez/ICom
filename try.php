@@ -6,13 +6,19 @@
   <title>Sign Language Learning</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-  <style>
+  <link rel="stylesheet" href="resources/css/landing.css">
+  <!-- <style>
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 70px;
     }
+    
+    /* HERO SECTION - UPDATED */
     .hero {
-      background-color: #3580CF;
+      background-image: url('images/Headline.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       color: white;
       padding: 120px 20px;
       text-align: center;
@@ -22,6 +28,15 @@
       position: relative;
       overflow: hidden;
     }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(53, 128, 207, 0.7);
+      z-index: 1;
+    }
     .hero-content {
       position: relative;
       z-index: 2;
@@ -29,27 +44,12 @@
     .hero h1 {
       font-weight: 700;
       font-size: 3rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     }
-    .hero-hand {
-      position: absolute;
-      opacity: 0.4;
-      z-index: 1;
+    .hero p {
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
-    .hero-hand-left {
-      left: 5%;
-      top: 50%;
-      transform: translateY(-50%) rotate(-15deg);
-    }
-    .hero-hand-right {
-      right: 5%;
-      top: 50%;
-      transform: translateY(-50%) rotate(15deg);
-    }
-    .hand-icons {
-      font-size: 4rem;
-      margin: 20px 10px 0;
-      opacity: 0.9;
-    }
+    
     .nav-tabs .nav-link {
       border: none;
       font-weight: 600;
@@ -119,13 +119,6 @@
       }
       .hero h1 {
         font-size: 1.75rem;
-      }
-      .hero-hand {
-        display: none;
-      }
-      .hand-icons {
-        font-size: 2.5rem;
-        margin: 15px 5px 0;
       }
       .nav-tabs {
         flex-direction: column;
@@ -404,7 +397,7 @@
       text-align: center;
       font-size: 0.9rem;
     }
-  </style>
+  </style> -->
 </head>
 <body>
 
@@ -436,31 +429,7 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container position-relative">
-      <!-- Hand Illustrations -->
-      <div class="hero-hand hero-hand-left">
-        <svg width="120" height="200" viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M60 40 L60 10 M60 40 L40 20 M60 40 L80 20 M60 40 L55 80 M60 40 L65 80 M55 80 L50 140 M65 80 L70 140 M50 140 L45 180 M70 140 L75 180 M45 180 L75 180 M50 140 L70 140" stroke="rgba(255,255,255,0.3)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="hero-hand hero-hand-right">
-        <svg width="120" height="200" viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M60 40 L60 10 M60 40 L40 15 M60 40 L80 15 M60 40 L50 80 M60 40 L70 80 M50 80 L40 140 M70 80 L80 140 M40 140 L35 180 M80 140 L85 180 M35 180 L85 180 M40 140 L80 140" stroke="rgba(255,255,255,0.3)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-
-      <!-- Hero Content -->
-      <div class="hero-content">
-        <h1 class="display-4 fw-bold mb-4">Break Communication Barriers.<br>Learn Sign Language.</h1>
-        <p class="lead mb-4" style="max-width: 700px; margin: 0 auto;">
-          An innovative sign language platform connecting students with expert instructors. Practice with real-time gesture detection and access curated learning materials.
-        </p>
-        <a href="#" class="btn btn-light fw-semibold px-4 py-3">Start Learning for Free</a>
-      </div>
-    </div>
-  </section>
+  <?php include 'partials/hero.php' ?>
 
   <!-- About Section -->
   <section class="py-5 bg-white min-vh-100 d-flex align-items-center" id="about">
@@ -1076,14 +1045,7 @@
 
       <!-- Footer Bottom -->
       <div class="footer-bottom">
-        <div class="row align-items-center">
-          <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
-            <p class="mb-0">&copy; <?php echo date('Y'); ?> Icom. All rights reserved.</p>
-          </div>
-          <div class="col-md-6 text-center text-md-end">
-            <p class="mb-0">Empowering communication for the deaf and hard-of-hearing community.</p>
-          </div>
-        </div>
+        <p class="mb-0">© 2025, icom. All rights reserved. Built with ❤️ for the deaf and hard-of-hearing community.</p>
       </div>
     </div>
   </footer>
