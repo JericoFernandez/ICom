@@ -25,7 +25,10 @@ body {
     ======================================== */
 
 .hero {
-    background-color: #3580CF;
+    background-image: url('../../images/Headline.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: white;
     padding: 120px 20px;
     text-align: center;
@@ -36,6 +39,16 @@ body {
     overflow: hidden;
 }
 
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(53, 128, 207, 0.7);
+    z-index: 1;
+}
+
 .hero-content {
     position: relative;
     z-index: 2;
@@ -44,30 +57,11 @@ body {
 .hero h1 {
     font-weight: 700;
     font-size: 3rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.hero-hand {
-    position: absolute;
-    opacity: 0.4;
-    z-index: 1;
-}
-
-.hero-hand-left {
-    left: 5%;
-    top: 50%;
-    transform: translateY(-50%) rotate(-15deg);
-}
-
-.hero-hand-right {
-    right: 5%;
-    top: 50%;
-    transform: translateY(-50%) rotate(15deg);
-}
-
-.hand-icons {
-    font-size: 4rem;
-    margin: 20px 10px 0;
-    opacity: 0.9;
+.hero p {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 /*  ========================================
