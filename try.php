@@ -1,1055 +1,580 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign Language Learning</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="resources/css/landing.css">
-  <!-- <style>
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 70px;
-    }
-    
-    /* HERO SECTION - UPDATED */
-    .hero {
-      background-image: url('images/Headline.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      color: white;
-      padding: 120px 20px;
-      text-align: center;
-      min-height: 70vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(53, 128, 207, 0.7);
-      z-index: 1;
-    }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-    }
-    .hero h1 {
-      font-weight: 700;
-      font-size: 3rem;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-    .hero p {
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-    }
-    
-    .nav-tabs .nav-link {
-      border: none;
-      font-weight: 600;
-      color: #6b7280;
-      padding: 10px 0;
-      background: transparent;
-      position: relative;
-    }
-    .nav-tabs .nav-link.active,
-    .nav-tabs .nav-link.service-tab.active {
-      border-bottom: 3px solid #6b7280;
-      color: #1f2937;
-      background: transparent;
-    }
-    .service-description {
-      color: #6b7280;
-      font-size: 1.05rem;
-      line-height: 1.7;
-      margin: 0;
-    }
-    .service-feature-card {
-      border: 1.5px solid #d1d5db;
-      border-radius: 12px;
-      padding: 16px 18px;
-      background: white;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: all 0.3s ease;
-      min-height: 65px;
-    }
-    .service-feature-card:hover {
-      border-color: #9ca3af;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-    .service-feature-card i {
-      font-size: 1.4rem;
-      color: #6b7280;
-      flex-shrink: 0;
-    }
-    .service-feature-card span {
-      font-size: 0.95rem;
-      color: #374151;
-      font-weight: 500;
-      line-height: 1.4;
-    }
-    .feature-box {
-      display: flex;
-      align-items: center;
-      padding: 12px 15px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      background: #fff;
-      font-size: 15px;
-      font-weight: 500;
-    }
-    .feature-box i {
-      margin-right: 8px;
-      color: #3580CF;
-    }
-    
-    @media (max-width: 768px) {
-      .hero {
-        padding: 80px 15px;
-        min-height: 60vh;
-      }
-      .hero h1 {
-        font-size: 1.75rem;
-      }
-      .nav-tabs {
-        flex-direction: column;
-      }
-      .nav-tabs .nav-link {
-        text-align: center;
-        padding: 10px;
-      }
-    }
-    
-    /* User Role Cards */
-    .role-card {
-      background: linear-gradient(135deg, #3580CF 0%, #5B9FE3 100%);
-      border-radius: 20px;
-      padding: 40px 30px;
-      color: white;
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s ease;
-    }
-    .role-card:hover {
-      transform: translateY(-5px);
-    }
-    .role-card::before {
-      content: '';
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 50%;
-      top: -50px;
-      right: -50px;
-    }
-    .role-card .icon-circle {
-      width: 60px;
-      height: 60px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      font-size: 1.5rem;
-    }
-    .role-card h3 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 15px;
-    }
-    .role-card p {
-      margin-bottom: 25px;
-      line-height: 1.6;
-    }
-    .role-card ul {
-      list-style: none;
-      padding: 0;
-      margin-bottom: 30px;
-    }
-    .role-card ul li {
-      padding: 8px 0;
-      position: relative;
-      padding-left: 25px;
-    }
-    .role-card ul li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      font-weight: bold;
-    }
-    .role-card .btn-light {
-      background: white;
-      color: #3580CF;
-      border: none;
-      font-weight: 600;
-      padding: 12px 25px;
-      border-radius: 8px;
-    }
-    .role-card .btn-light:hover {
-      background: #f8f9fa;
-      transform: scale(1.05);
-    }
-    
-    /* Testimonials Section */
-    .testimonial-card {
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 25px;
-      height: 100%;
-      transition: box-shadow 0.3s ease;
-    }
-    .testimonial-card:hover {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    }
-    .testimonial-text {
-      font-style: italic;
-      color: #6b7280;
-      margin-bottom: 20px;
-      line-height: 1.6;
-    }
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-    .author-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-weight: 700;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-    .author-info h6 {
-      margin: 0;
-      font-weight: 600;
-      color: #1f2937;
-    }
-    .author-info p {
-      margin: 0;
-      font-size: 0.875rem;
-      color: #6b7280;
-    }
-    .stars {
-      color: #fbbf24;
-      font-size: 0.875rem;
-      margin-top: 3px;
-    }
-    
-    /* Who We Are Section */
-    .info-box {
-      border-left: 3px solid #3580CF;
-      padding: 20px;
-      background: white;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      height: 100%;
-    }
-    .info-box h5 {
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .info-box p {
-      color: #6b7280;
-      margin: 0;
-      line-height: 1.6;
-      font-size: 0.95rem;
-    }
-    .info-box i {
-      color: #3580CF;
-      font-size: 1.5rem;
-    }
-    
-    /* FAQ Section */
-    .accordion-item {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px !important;
-      margin-bottom: 15px;
-      overflow: hidden;
-    }
-    .accordion-button {
-      background-color: white;
-      color: #1f2937;
-      font-weight: 500;
-      padding: 20px 25px;
-      font-size: 1rem;
-      border: none;
-    }
-    .accordion-button:not(.collapsed) {
-      background-color: #f9fafb;
-      color: #3580CF;
-      box-shadow: none;
-    }
-    .accordion-button:focus {
-      border-color: #e5e7eb;
-      box-shadow: none;
-    }
-    .accordion-button::after {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3E%3Cpath d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
-    }
-    .accordion-body {
-      padding: 20px 25px;
-      color: #6b7280;
-      line-height: 1.6;
-    }
-    
-    /* CTA Section */
-    .cta-section {
-      background: linear-gradient(135deg, #3580CF 0%, #5B9FE3 100%);
-      color: white;
-      padding: 80px 20px;
-      text-align: center;
-    }
-    .cta-section h2 {
-      font-weight: 700;
-      margin-bottom: 15px;
-    }
-    .cta-section p {
-      font-size: 1.1rem;
-      margin-bottom: 30px;
-      opacity: 0.95;
-    }
-    .cta-section .btn {
-      margin: 0 10px;
-      padding: 12px 30px;
-      font-weight: 600;
-      border-radius: 8px;
-      transition: transform 0.3s ease;
-    }
-    .cta-section .btn:hover {
-      transform: translateY(-2px);
-    }
-    .cta-section .btn-light {
-      background: white;
-      color: #3580CF;
-      border: none;
-    }
-    .cta-section .btn-outline-light {
-      border: 2px solid white;
-      color: white;
-    }
-    .cta-section .btn-outline-light:hover {
-      background: white;
-      color: #3580CF;
-    }
-    .cta-section small {
-      display: block;
-      margin-top: 20px;
-      opacity: 0.9;
-    }
-    
-    /* Footer */
-    footer {
-      background: #1a1f2e;
-      color: #9ca3af;
-      padding: 60px 0 30px;
-    }
-    footer h5 {
-      color: white;
-      font-weight: 600;
-      margin-bottom: 20px;
-      font-size: 1rem;
-    }
-    footer ul {
-      list-style: none;
-      padding: 0;
-    }
-    footer ul li {
-      margin-bottom: 12px;
-    }
-    footer ul li a {
-      color: #9ca3af;
-      text-decoration: none;
-      transition: color 0.3s ease;
-      font-size: 0.95rem;
-    }
-    footer ul li a:hover {
-      color: #3580CF;
-    }
-    footer .brand-section p {
-      line-height: 1.6;
-      font-size: 0.95rem;
-    }
-    footer .footer-bottom {
-      border-top: 1px solid #374151;
-      margin-top: 40px;
-      padding-top: 25px;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-  </style> -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="resources/css/learning-material.css">
+    <title>Learning Materials</title>
+    <style>
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .modal-header {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.25rem 1.5rem;
+            background: #fff;
+        }
+        .modal-title {
+            color: #374151;
+            font-size: 1.125rem;
+        }
+        .modal-body {
+            padding: 1.5rem;
+            background: #fff;
+        }
+        .modal-footer {
+            border-top: 1px solid #e5e7eb;
+            padding: 1rem 1.5rem;
+            background: #f9fafb;
+        }
+        .form-label {
+            color: #374151;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        .form-control, .form-select {
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 0.625rem 0.875rem;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #1976d2;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+        .form-text {
+            color: #6b7280;
+            font-size: 0.8rem;
+        }
+        .form-check-input:checked {
+            background-color: #1976d2;
+            border-color: #1976d2;
+        }
+        .form-check-label {
+            color: #374151;
+            font-size: 0.9rem;
+        }
+        .btn-close:focus {
+            box-shadow: none;
+        }
+        .modal-footer .btn {
+            border-radius: 8px;
+            padding: 0.625rem 1.25rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .modal-footer .btn-primary {
+            background: #1976d2;
+            border: none;
+        }
+        .modal-footer .btn-primary:hover {
+            background: #1565c0;
+        }
+        .modal-footer .btn-secondary {
+            background: #6b7280;
+            border: none;
+        }
+        .modal-footer .btn-secondary:hover {
+            background: #4b5563;
+        }
+        .modal-footer .btn-danger {
+            background: #dc2626;
+            border: none;
+        }
+        .modal-footer .btn-danger:hover {
+            background: #b91c1c;
+        }
+        .alert-info {
+            background: #e0f2fe;
+            border: 1px solid #bae6fd;
+            color: #0284c7;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+        }
+        .text-danger {
+            color: #dc2626;
+        }
+        textarea.form-control {
+            resize: vertical;
+        }
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .file-preview {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f9fafb;
+            margin-bottom: 1rem;
+        }
+        .file-preview img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+            display: block;
+        }
+        .file-preview video {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            display: block;
+        }
+        .pdf-preview {
+            padding: 2rem;
+            text-align: center;
+            background: #f3f4f6;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .pdf-preview i {
+            font-size: 3rem;
+            color: #dc2626;
+        }
+    </style>
 </head>
 <body>
+    <nav class="navbar navbar-light bg-white border-bottom d-lg-none">
+        <div class="container-fluid">
+            <button class="btn" onclick="toggleSidebar()"><i class="bi bi-list fs-3"></i></button>
+            <span class="fw-bold">Professor Dashboard</span>
+        </div>
+    </nav>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#" style="color: #3B82F6;">Icom</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
-              data-bs-target="#navbarNav" aria-controls="navbarNav" 
-              aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      
-      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-        <ul class="navbar-nav mb-2 mb-lg-0 gap-3">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#service">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#userrole">User Role</a></li>
-          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
-          <li class="nav-item"><a class="nav-link" href="#whoweare">Who We Are</a></li>
-          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
-          <li class="nav-item"><a class="nav-link" href="#cta">Get Started</a></li>
-        </ul>
-      </div>
+    <?php
+        include 'resources/views/components/sidebar.php';
+        $currentPage = basename($_SERVER['PHP_SELF']);
+        renderSidebar($currentPage);
+    ?>
 
-      <div class="d-none d-lg-block">
-        <a href="#" class="btn" style="background-color: #3580CF; color: white;">Get Started for Free</a>
-      </div>
+    <main class="content">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h2 class="fw-bold mb-2">Learning Materials</h2>
+                <p class="text-muted mb-0">
+                    Manage your accessible learning materials with advanced analytics and optimization features for </br> sign language education.
+                </p>
+            </div>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#publishModal">
+                <i class="bi bi-upload me-2"></i> Publish Material
+            </button>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body d-flex flex-wrap gap-3 align-items-end">
+                <div class="flex-grow-1 d-flex align-items-center">
+                    <input type="text" id="searchMaterial" class="form-control me-2" placeholder="Search by title or type">
+                    <button class="btn btn-primary" type="button" id="searchBtn">Search</button>
+                </div>
+                <div class="flex-grow-1">
+                    <ul class="nav filter-tabs d-flex flex-row flex-wrap gap-2 justify-content-center">
+                        <li class="nav-item"><a class="nav-link active" href="#" data-filter="all">All (12)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" data-filter="videos">Videos (5)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" data-filter="images">Images (3)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" data-filter="pdfs">PDFs (4)</a></li>
+                    </ul>
+                </div>
+                <div class="d-flex align-items-end">
+                    <button class="btn btn-outline-secondary"><i class="bi bi-list"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h5 class="fw-bold mb-3">Recently Added</h5>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card material-card">
+                        <div class="material-thumbnail" style="background-image: url('https://via.placeholder.com/300x200/4A90E2/ffffff?text=Sign+Language+Basics')">
+                            <span class="published-badge">Published</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold mb-2">Introduction to Sign Language</h6>
+                            <div class="d-flex align-items-center mb-3 text-muted small">
+                                <i class="bi bi-play-circle me-1"></i><span class="me-2">Video</span>
+                                <i class="bi bi-clock me-1"></i><span class="me-2">12 min</span>
+                                <i class="bi bi-calendar3 me-1"></i><span>2 days ago</span>
+                            </div>
+                            <div class="row text-center mb-3">
+                                <div class="col-4"><div class="stat-number">125</div><div class="stat-label">Views</div></div>
+                                <div class="col-4"><div class="stat-number">78%</div><div class="stat-label">Completion</div></div>
+                                <div class="col-4"><div class="stat-number">4.8</div><div class="stat-label">Rating</div></div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-edit flex-grow-1" onclick='openEditModal("mat001", {title: "Introduction to Sign Language", type: "video", description: "A comprehensive introduction to basic sign language gestures and fundamentals for beginners.", tags: "beginner, basics, introduction", isPublic: true, fileName: "intro-sign-language.mp4", thumbnail: "https://via.placeholder.com/300x200/4A90E2/ffffff?text=Sign+Language+Basics", fileUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"})'>
+                                    <i class="bi bi-pencil me-1"></i> Edit
+                                </button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-files"></i></button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card material-card">
+                        <div class="material-thumbnail" style="background-image: url('https://via.placeholder.com/300x200/E74C3C/ffffff?text=Alphabet+Guide')">
+                            <span class="published-badge">Published</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold mb-2">Sign Language Alphabet</h6>
+                            <div class="d-flex align-items-center mb-3 text-muted small">
+                                <i class="bi bi-file-earmark-pdf me-1"></i><span class="me-2">PDF</span>
+                                <i class="bi bi-file-text me-1"></i><span class="me-2">8 pages</span>
+                                <i class="bi bi-calendar3 me-1"></i><span>1 week ago</span>
+                            </div>
+                            <div class="row text-center mb-3">
+                                <div class="col-4"><div class="stat-number">89</div><div class="stat-label">Views</div></div>
+                                <div class="col-4"><div class="stat-number">92%</div><div class="stat-label">Completion</div></div>
+                                <div class="col-4"><div class="stat-number">4.5</div><div class="stat-label">Rating</div></div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-edit flex-grow-1" onclick='openEditModal("mat002", {title: "Sign Language Alphabet", type: "pdf", description: "Complete visual guide to the sign language alphabet with detailed illustrations and practice exercises.", tags: "alphabet, letters, reference", isPublic: true, fileName: "sign-alphabet-guide.pdf", thumbnail: "https://via.placeholder.com/300x200/E74C3C/ffffff?text=Alphabet+Guide"})'>
+                                    <i class="bi bi-pencil me-1"></i> Edit
+                                </button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-files"></i></button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card material-card">
+                        <div class="material-thumbnail" style="background-image: url('https://via.placeholder.com/300x200/27AE60/ffffff?text=Common+Phrases')">
+                            <span class="published-badge">Published</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold mb-2">Everyday Phrases & Expressions</h6>
+                            <div class="d-flex align-items-center mb-3 text-muted small">
+                                <i class="bi bi-play-circle me-1"></i><span class="me-2">Video</span>
+                                <i class="bi bi-clock me-1"></i><span class="me-2">20 min</span>
+                                <i class="bi bi-calendar3 me-1"></i><span>3 days ago</span>
+                            </div>
+                            <div class="row text-center mb-3">
+                                <div class="col-4"><div class="stat-number">156</div><div class="stat-label">Views</div></div>
+                                <div class="col-4"><div class="stat-number">65%</div><div class="stat-label">Completion</div></div>
+                                <div class="col-4"><div class="stat-number">4.7</div><div class="stat-label">Rating</div></div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-edit flex-grow-1" onclick='openEditModal("mat003", {title: "Everyday Phrases & Expressions", type: "video", description: "Learn common phrases and expressions used in daily conversations with clear demonstrations and practice segments.", tags: "phrases, conversation, intermediate", isPublic: true, fileName: "everyday-phrases.mp4", thumbnail: "https://via.placeholder.com/300x200/27AE60/ffffff?text=Common+Phrases", fileUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"})'>
+                                    <i class="bi bi-pencil me-1"></i> Edit
+                                </button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-files"></i></button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card material-card">
+                        <div class="material-thumbnail" style="background-image: url('https://via.placeholder.com/300x200/9B59B6/ffffff?text=Numbers')">
+                            <span class="published-badge">Published</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold mb-2">Numbers 1-100 in Sign Language</h6>
+                            <div class="d-flex align-items-center mb-3 text-muted small">
+                                <i class="bi bi-image me-1"></i><span class="me-2">Image</span>
+                                <i class="bi bi-file-text me-1"></i><span class="me-2">1 file</span>
+                                <i class="bi bi-calendar3 me-1"></i><span>5 days ago</span>
+                            </div>
+                            <div class="row text-center mb-3">
+                                <div class="col-4"><div class="stat-number">203</div><div class="stat-label">Views</div></div>
+                                <div class="col-4"><div class="stat-number">88%</div><div class="stat-label">Completion</div></div>
+                                <div class="col-4"><div class="stat-number">4.9</div><div class="stat-label">Rating</div></div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-edit flex-grow-1" onclick='openEditModal("mat004", {title: "Numbers 1-100 in Sign Language", type: "image", description: "Comprehensive visual chart showing proper hand positions for signing numbers from 1 to 100.", tags: "numbers, counting, reference", isPublic: true, fileName: "numbers-chart.jpg", thumbnail: "https://via.placeholder.com/300x200/9B59B6/ffffff?text=Numbers"})'>
+                                    <i class="bi bi-pencil me-1"></i> Edit
+                                </button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-files"></i></button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card material-card">
+                        <div class="material-thumbnail" style="background-image: url('https://via.placeholder.com/300x200/F39C12/ffffff?text=Advanced+Gestures')">
+                            <span class="published-badge">Published</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold mb-2">Advanced Gesture Techniques</h6>
+                            <div class="d-flex align-items-center mb-3 text-muted small">
+                                <i class="bi bi-play-circle me-1"></i><span class="me-2">Video</span>
+                                <i class="bi bi-clock me-1"></i><span class="me-2">15 min</span>
+                                <i class="bi bi-calendar3 me-1"></i><span>1 week ago</span>
+                            </div>
+                            <div class="row text-center mb-3">
+                                <div class="col-4"><div class="stat-number">60</div><div class="stat-label">Views</div></div>
+                                <div class="col-4"><div class="stat-number">50%</div><div class="stat-label">Completion</div></div>
+                                <div class="col-4"><div class="stat-number">4.2</div><div class="stat-label">Rating</div></div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-edit flex-grow-1" onclick='openEditModal("mat005", {title: "Advanced Gesture Techniques", type: "video", description: "Master complex gestures and advanced signing techniques for fluent communication.", tags: "advanced, techniques, fluency", isPublic: true, fileName: "advanced-gestures.mp4", thumbnail: "https://via.placeholder.com/300x200/F39C12/ffffff?text=Advanced+Gestures", fileUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"})'>
+                                    <i class="bi bi-pencil me-1"></i> Edit
+                                </button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-files"></i></button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card material-card">
+                        <div class="material-thumbnail" style="background-image: url('https://via.placeholder.com/300x200/1ABC9C/ffffff?text=Grammar+Rules')">
+                            <span class="published-badge">Published</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold mb-2">Sign Language Grammar Basics</h6>
+                            <div class="d-flex align-items-center mb-3 text-muted small">
+                                <i class="bi bi-file-earmark-pdf me-1"></i><span class="me-2">PDF</span>
+                                <i class="bi bi-file-text me-1"></i><span class="me-2">12 pages</span>
+                                <i class="bi bi-calendar3 me-1"></i><span>2 weeks ago</span>
+                            </div>
+                            <div class="row text-center mb-3">
+                                <div class="col-4"><div class="stat-number">142</div><div class="stat-label">Views</div></div>
+                                <div class="col-4"><div class="stat-number">73%</div><div class="stat-label">Completion</div></div>
+                                <div class="col-4"><div class="stat-number">4.6</div><div class="stat-label">Rating</div></div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-edit flex-grow-1" onclick='openEditModal("mat006", {title: "Sign Language Grammar Basics", type: "pdf", description: "Essential grammar rules and sentence structure principles for sign language communication.", tags: "grammar, structure, rules", isPublic: false, fileName: "grammar-basics.pdf", thumbnail: "https://via.placeholder.com/300x200/1ABC9C/ffffff?text=Grammar+Rules"})'>
+                                    <i class="bi bi-pencil me-1"></i> Edit
+                                </button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-files"></i></button>
+                                <button class="btn btn-outline-secondary"><i class="bi bi-share"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="publishModal" tabindex="-1" aria-labelledby="publishModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="publishModalLabel">
+                        <i class="bi bi-upload me-2"></i>Publish Learning Material
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="publishMaterialForm">
+                        <div class="mb-3">
+                            <label for="materialTitle" class="form-label fw-semibold">Material Title <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="materialTitle" placeholder="Enter material title" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="materialType" class="form-label fw-semibold">Material Type <span class="text-danger">*</span></label>
+                            <select class="form-select" id="materialType" required>
+                                <option value="">Select type</option>
+                                <option value="video">Video</option>
+                                <option value="image">Image</option>
+                                <option value="pdf">PDF Document</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="materialDescription" class="form-label fw-semibold">Description</label>
+                            <textarea class="form-control" id="materialDescription" rows="3" placeholder="Enter material description"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="materialFile" class="form-label fw-semibold">Upload File <span class="text-danger">*</span></label>
+                            <input type="file" class="form-control" id="materialFile" required>
+                            <div class="form-text">Supported formats: MP4, MOV (videos), JPG, PNG (images), PDF (documents)</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="materialThumbnail" class="form-label fw-semibold">Thumbnail (Optional)</label>
+                            <input type="file" class="form-control" id="materialThumbnail" accept="image/*">
+                        </div>
+                        <div class="mb-3">
+                            <label for="materialTags" class="form-label fw-semibold">Tags</label>
+                            <input type="text" class="form-control" id="materialTags" placeholder="Enter tags separated by commas">
+                            <div class="form-text">e.g., beginner, basic signs, lesson 1</div>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="makePublic">
+                            <label class="form-check-label" for="makePublic">Make this material publicly accessible</label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="publishMaterial()">
+                        <i class="bi bi-upload me-2"></i>Publish Material
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
-  </nav>
 
-  <?php include 'partials/hero.php' ?>
-
-  <!-- About Section -->
-  <section class="py-5 bg-white min-vh-100 d-flex align-items-center" id="about">
-    <div class="container">
-      <div class="row align-items-center">
-        
-        <!-- Left: Illustration -->
-        <div class="col-lg-6 mb-4 mb-lg-0 text-center">
-          <img src="images/aboutus.png" 
-               alt="Sign Language Illustration" class="img-fluid" style="max-width: 100%; width: 450px;">
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="editModalLabel">
+                        <i class="bi bi-pencil me-2"></i>Edit Learning Material
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editMaterialForm">
+                        <input type="hidden" id="editMaterialId">
+                        <div class="mb-3">
+                            <label for="editMaterialTitle" class="form-label fw-semibold">Material Title <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editMaterialTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editMaterialType" class="form-label fw-semibold">Material Type <span class="text-danger">*</span></label>
+                            <select class="form-select" id="editMaterialType" required>
+                                <option value="">Select type</option>
+                                <option value="video">Video</option>
+                                <option value="image">Image</option>
+                                <option value="pdf">PDF Document</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editMaterialDescription" class="form-label fw-semibold">Description</label>
+                            <textarea class="form-control" id="editMaterialDescription" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Current File Preview</label>
+                            <div id="currentFilePreview"></div>
+                            <div class="alert alert-info d-flex align-items-center">
+                                <i class="bi bi-file-earmark me-2"></i>
+                                <span id="currentFileName">filename.pdf</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editMaterialFile" class="form-label fw-semibold">Replace File (Optional)</label>
+                            <input type="file" class="form-control" id="editMaterialFile">
+                            <div class="form-text">Leave empty to keep current file</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editMaterialThumbnail" class="form-label fw-semibold">Update Thumbnail (Optional)</label>
+                            <input type="file" class="form-control" id="editMaterialThumbnail" accept="image/*">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editMaterialTags" class="form-label fw-semibold">Tags</label>
+                            <input type="text" class="form-control" id="editMaterialTags" placeholder="Enter tags separated by commas">
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="editMakePublic">
+                            <label class="form-check-label" for="editMakePublic">Make this material publicly accessible</label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger me-auto" onclick="deleteMaterial()">
+                        <i class="bi bi-trash me-2"></i>Delete Material
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="updateMaterial()">
+                        <i class="bi bi-check-lg me-2"></i>Save Changes
+                    </button>
+                </div>
+            </div>
         </div>
-        
-        <!-- Right: Text Content -->
-        <div class="col-lg-6">
-          <h3 class="fw-bold mb-3">Hearing impaired communities still face barriers to accessible communication.</h3>
-          <p class="text-muted mb-4">
-            Limited access to quality education, lack of real-time practice, and scattered resources make it difficult 
-            for learners to progress in sign language.
-          </p>
-
-          <h3 class="fw-bold mb-3">That's why a modern Sign Language Learning System is needed</h3>
-          <p class="text-muted">
-            <span class="fw-bold fs-5" style="color: #3580CF;">Icom</span> combines accessible education, interactive practice, and 
-            professional resources to break these barriers and build an inclusive learning environment.
-          </p>
-        </div>
-
-      </div>
     </div>
-  </section>
 
-  <!-- Services Section -->
-  <section class="py-5 bg-white min-vh-100 d-flex align-items-center" id="service">
-    <div class="container">
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar) sidebar.classList.toggle('hide');
+        }
 
-      <!-- Section Header -->
-      <div class="text-center mb-5">
-        <p class="text-muted fst-italic mb-2">You've heard it before: "Sign language made accessible."</p>
-        <h3 class="fw-bold">Here's what Icom <span style="color: #3580CF;">actually do.</span></h3>
-      </div>
+        function publishMaterial() {
+            const form = document.getElementById('publishMaterialForm');
+            if (form.checkValidity()) {
+                alert('Material published successfully!');
+                const modal = bootstrap.Modal.getInstance(document.getElementById('publishModal'));
+                modal.hide();
+                form.reset();
+            } else {
+                form.reportValidity();
+            }
+        }
 
-      <!-- Tabs -->
-      <ul class="nav nav-tabs justify-content-center mb-5 border-0 gap-3">
-        <li class="nav-item">
-          <button class="nav-link active service-tab" data-bs-toggle="tab" data-bs-target="#gesture">Gesture Detection</button>
-        </li>
-        <li class="nav-item">
-          <button class="nav-link service-tab" data-bs-toggle="tab" data-bs-target="#learning">Curated Learning Hub</button>
-        </li>
-        <li class="nav-item">
-          <button class="nav-link service-tab" data-bs-toggle="tab" data-bs-target="#publishing">Professional Publishing Tool</button>
-        </li>
-      </ul>
+        function updateMaterial() {
+            const form = document.getElementById('editMaterialForm');
+            if (form.checkValidity()) {
+                alert('Material updated successfully!');
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+                modal.hide();
+            } else {
+                form.reportValidity();
+            }
+        }
 
-      <!-- Tab Contents -->
-      <div class="tab-content">
+        function deleteMaterial() {
+            if (confirm('Are you sure you want to delete this material? This action cannot be undone.')) {
+                alert('Material deleted successfully!');
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+                modal.hide();
+            }
+        }
 
-        <!-- Gesture Detection -->
-        <div class="tab-pane fade show active" id="gesture">
-          <div class="row align-items-start">
-            <div class="col-lg-4 mb-4 mb-lg-0">
-              <p class="service-description">
-                Practice sign language with our advanced AI that provides instant feedback on your hand movements and signing accuracy.
-              </p>
-            </div>
-            <div class="col-lg-8">
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-hand-index-thumb"></i>
-                    <span>Real-time gesture recognition</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-chat-square-quote"></i>
-                    <span>Instant feedback and corrections</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-clock-history"></i>
-                    <span>Practice at your own pace</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-graph-up-arrow"></i>
-                    <span>Progress tracking and analytics</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Curated Learning Hub -->
-        <div class="tab-pane fade" id="learning">
-          <div class="row align-items-start">
-            <div class="col-lg-4 mb-4 mb-lg-0">
-              <p class="service-description">
-                Explore a rich collection of sign language learning materials designed for structured and accessible practice. 
-                All content is created and managed by professionals to ensure quality and reliability.
-              </p>
-            </div>
-            <div class="col-lg-8">
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-collection-play"></i>
-                    <span>Videos with accurate subtitles</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-file-earmark-pdf"></i>
-                    <span>PDF guides available to read</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-image"></i>
-                    <span>Reference images to support visual learning</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-shield-lock"></i>
-                    <span>Secure access with content stored safely</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Publishing Tool -->
-        <div class="tab-pane fade" id="publishing">
-          <div class="row align-items-start">
-            <div class="col-lg-4 mb-4 mb-lg-0">
-              <p class="service-description">
-                A platform that enables and helps educators share expertise and manage sign language content for effective learning.
-              </p>
-            </div>
-            <div class="col-lg-8">
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-upload"></i>
-                    <span>Upload and organize materials</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-chat-square-quote"></i>
-                    <span>Instant feedback and corrections</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-people"></i>
-                    <span>Track student engagement</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="service-feature-card">
-                    <i class="bi bi-graph-up-arrow"></i>
-                    <span>Progress tracking and analytics</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- User Role Section -->
-  <section class="py-5 bg-white min-vh-100 d-flex align-items-center" id="userrole">
-    <div class="container">
-      
-      <!-- Section Header -->
-      <div class="text-center mb-5">
-        <h3 class="fw-bold mb-3">Choose Your Learning Path</h3>
-        <p class="text-muted">Whether you're teaching or learning, we have the right tools for you</p>
-      </div>
-
-      <div class="row g-4">
-        
-        <!-- For Professionals Card -->
-        <div class="col-lg-6">
-          <div class="role-card">
-            <div class="icon-circle">
-              <i class="bi bi-easel"></i>
-            </div>
-            <h3>For Professionals</h3>
-            <p>Share your expertise and build your teaching brand with our comprehensive content management platform.</p>
+        function openEditModal(materialId, materialData) {
+            document.getElementById('editMaterialId').value = materialId;
+            document.getElementById('editMaterialTitle').value = materialData.title;
+            document.getElementById('editMaterialType').value = materialData.type;
+            document.getElementById('editMaterialDescription').value = materialData.description;
+            document.getElementById('editMaterialTags').value = materialData.tags;
+            document.getElementById('editMakePublic').checked = materialData.isPublic;
+            document.getElementById('currentFileName').textContent = materialData.fileName;
             
-            <ul>
-              <li>Upload videos, PDFs, and images</li>
-              <li>Organize content by categories</li>
-              <li>Edit or delete materials anytime</li>
-              <li>Learn at your own pace, anytime</li>
-              <li>Reach thousands of motivated students</li>
-            </ul>
+            const previewContainer = document.getElementById('currentFilePreview');
+            previewContainer.innerHTML = '';
             
-            <a href="#" class="btn btn-light">Become an Instructor</a>
-          </div>
-        </div>
-
-        <!-- For Students Card -->
-        <div class="col-lg-6">
-          <div class="role-card">
-            <div class="icon-circle">
-              <i class="bi bi-mortarboard"></i>
-            </div>
-            <h3>For Students</h3>
-            <p>Start your sign language journey with AI-powered practice and access to thousands of learning materials.</p>
+            if (materialData.type === 'video' && materialData.fileUrl) {
+                previewContainer.innerHTML = `
+                    <div class="file-preview">
+                        <video controls>
+                            <source src="${materialData.fileUrl}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                `;
+            } else if (materialData.type === 'image' && materialData.thumbnail) {
+                previewContainer.innerHTML = `
+                    <div class="file-preview">
+                        <img src="${materialData.thumbnail}" alt="${materialData.title}">
+                    </div>
+                `;
+            } else if (materialData.type === 'pdf' && materialData.thumbnail) {
+                previewContainer.innerHTML = `
+                    <div class="file-preview">
+                        <img src="${materialData.thumbnail}" alt="${materialData.title}">
+                    </div>
+                `;
+            } else if (materialData.type === 'pdf') {
+                previewContainer.innerHTML = `
+                    <div class="file-preview pdf-preview">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                        <p class="mt-2 mb-0 text-muted">PDF Document</p>
+                    </div>
+                `;
+            }
             
-            <ul>
-              <li>Practice with camera-based gesture detection</li>
-              <li>Access videos, PDFs, and image guides</li>
-              <li>Track your learning progress</li>
-              <li>Learn at your own pace, anytime</li>
-              <li>Mobile-friendly practice sessions</li>
-            </ul>
-            
-            <a href="#" class="btn btn-light">Start Learning for Free</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials Section -->
-  <section class="py-5 bg-light min-vh-100 d-flex align-items-center" id="testimonials">
-    <div class="container">
-      
-      <!-- Section Header -->
-      <div class="text-center mb-5">
-        <p class="text-muted fst-italic mb-2">What Our Client Say</p>
-        <h3 class="fw-bold mb-2">Real stories from students and professionals</h3>
-        <h3 class="fw-bold"><span style="color: #3580CF;">transforming</span> communication</h3>
-      </div>
-
-      <!-- Testimonials Grid -->
-      <div class="row g-4">
-        
-        <!-- Testimonial 1 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="testimonial-card">
-            <p class="testimonial-text">
-              "Icom changed my life. I can now communicate confidently with my deaf daughter. The platform is intuitive and the materials are top-quality."
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar" style="background-color: #3B82F6;">SM</div>
-              <div class="author-info">
-                <h6>Sarah Martinez</h6>
-                <p>Parent & Student</p>
-                <div class="stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 2 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="testimonial-card">
-            <p class="testimonial-text">
-              "The gesture detection feature made practice feel natural and fun."
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar" style="background-color: #3B82F6;">EK</div>
-              <div class="author-info">
-                <h6>Emily Kim</h6>
-                <p>Professional</p>
-                <div class="stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="testimonial-card">
-            <p class="testimonial-text">
-              "The content management tools are professional and easy to use."
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar" style="background-color: #3B82F6;">MA</div>
-              <div class="author-info">
-                <h6>Marcus Aguilar</h6>
-                <p>Professional</p>
-                <div class="stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 4 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="testimonial-card">
-            <p class="testimonial-text">
-              "Icom changed my life. I can now communicate confidently with my deaf daughter. The platform is intuitive and the materials are top-quality."
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar" style="background-color: #3B82F6;">SM</div>
-              <div class="author-info">
-                <h6>Sarah Martinez</h6>
-                <p>Parent & Student</p>
-                <div class="stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 5 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="testimonial-card">
-            <p class="testimonial-text">
-              "The gesture detection feature made practice feel natural and fun."
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar" style="background-color: #3B82F6;">EK</div>
-              <div class="author-info">
-                <h6>Emily Kim</h6>
-                <p>Professional</p>
-                <div class="stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 6 -->
-        <div class="col-lg-4 col-md-6">
-          <div class="testimonial-card">
-            <p class="testimonial-text">
-              "The content management tools are professional and easy to use."
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar" style="background-color: #3B82F6;">MA</div>
-              <div class="author-info">
-                <h6>Marcus Aguilar</h6>
-                <p>Professional</p>
-                <div class="stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Who We Are Section -->
-  <section class="py-5 bg-white min-vh-100 d-flex align-items-center" id="whoweare">
-    <div class="container">
-      <div class="row align-items-start">
-        
-        <!-- Left: Text Content -->
-        <div class="col-lg-6 mb-4 mb-lg-0">
-          <p class="text-muted fst-italic mb-2">Who We Are</p>
-          <h2 class="fw-bold mb-4">Building bridges through accessible sign language education</h2>
-          
-          <p class="text-muted mb-4">
-            What started as a capstone project has grown into a platform that combines advanced AI gesture recognition technology with a community of expert instructors.
-          </p>
-          
-          <p class="text-muted mb-4">
-            Our goal is to make communication easier and more inclusive for everyone. We are not just building software; we are creating a movement that connects people from all over the world. With the help of technology and education, we are breaking down communication barriers and opening up new possibilities for learning and connection.
-          </p>
-        </div>
-
-        <!-- Right: Image -->
-        <div class="col-lg-6 mb-4">
-          <img src="images/sign.png" 
-               alt="Sign Language Education" 
-               class="img-fluid rounded" 
-               style="max-width: 100%; border-radius: 15px;">
-        </div>
-
-      </div>
-
-      <!-- Vision and Mission Boxes - Below Content -->
-      <div class="row g-4 mt-3">
-        <div class="col-md-6">
-          <div class="info-box">
-            <h5><i class="bi bi-eye"></i> Our Vision</h5>
-            <p>To create a world where communication is accessible to all, breaking down barriers through inclusive technology.</p>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="info-box">
-            <h5><i class="bi bi-bullseye"></i> Our Mission</h5>
-            <p>To empower individuals by providing an innovative platform that bridges gaps, connects communities, and fosters meaningful communication for everyone, regardless of ability.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="py-5 bg-light min-vh-100 d-flex align-items-center" id="faq">
-    <div class="container">
-      
-      <!-- Section Header -->
-      <div class="text-center mb-5">
-        <p class="text-muted fst-italic mb-2">Frequently Asked Questions</p>
-        <h2 class="fw-bold">Everything you need to know about <span style="color: #3580CF;">icom</span></h2>
-      </div>
-
-      <!-- FAQ Accordion -->
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <div class="accordion" id="faqAccordion">
-            
-            <!-- Question 1 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                  What is icom and how does it work?
-                </button>
-              </h2>
-              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  Icom is a comprehensive sign language learning platform that combines AI-powered gesture detection with curated educational content. Students can practice signing with real-time feedback, while instructors can share their expertise through our content management system. The platform uses advanced machine learning to recognize hand movements and provide instant corrections.
-                </div>
-              </div>
-            </div>
-
-            <!-- Question 2 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                  How accurate is the AI gesture detection?
-                </button>
-              </h2>
-              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  Our AI gesture detection system achieves high accuracy rates through continuous machine learning improvements. The system has been trained on thousands of sign language gestures and is regularly updated to improve recognition. While no system is 100% perfect, our technology provides reliable feedback that helps learners improve their signing skills effectively.
-                </div>
-              </div>
-            </div>
-
-            <!-- Question 3 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                  Is Icom suitable for complete beginners?
-                </button>
-              </h2>
-              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  Absolutely! Icom is designed for learners at all levels, from complete beginners to advanced signers. We offer structured learning paths starting with basic alphabet and common phrases, progressing to more complex conversations. Our instructors create content specifically tailored for beginners, with clear explanations and step-by-step guidance.
-                </div>
-              </div>
-            </div>
-
-            <!-- Question 4 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                  What equipment do I need to get started?
-                </button>
-              </h2>
-              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  You only need a device with a camera and internet connection. This can be a laptop, desktop computer with webcam, tablet, or smartphone. For the best experience, we recommend good lighting and a stable internet connection. No special equipment or software installation is required.
-                </div>
-              </div>
-            </div>
-
-            <!-- Question 5 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
-                  How do I become a professional instructor on the platform?
-                </button>
-              </h2>
-              <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  To become an instructor, click on "Become an Instructor" and complete the application process. We look for individuals with sign language expertise and teaching experience. Once approved, you'll gain access to our content management tools where you can upload videos, create lessons, and build your teaching portfolio. Our team provides support throughout the onboarding process.
-                </div>
-              </div>
-            </div>
-
-            <!-- Question 6 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
-                  Can I download materials for offline learning?
-                </button>
-              </h2>
-              <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  Yes! We offer downloadable PDF guides and reference materials that you can access offline. However, gesture detection features require an active internet connection and camera access. We recommend downloading materials when you have internet access so you can review them anytime, anywhere.
-                </div>
-              </div>
-            </div>
-
-            <!-- Question 7 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
-                  What sign languages are supported?
-                </button>
-              </h2>
-              <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  Currently, we support American Sign Language (ASL) with plans to expand to other sign languages including British Sign Language (BSL), International Sign, and regional variations. Our platform is designed to accommodate multiple sign language systems, and we're continuously working with expert instructors to add more languages.
-                </div>
-              </div>
-            </div>
-
-            <!-- Question 8 -->
-            <div class="accordion-item">
-              <h2 class="accordion-header">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
-                  Is there a free trial available?
-                </button>
-              </h2>
-              <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                <div class="accordion-body">
-                  Yes! We offer a free trial that gives you access to basic learning materials and limited gesture detection practice. This allows you to explore the platform and see if it's right for you before committing to a subscription. Click "Start Learning for Free" to begin your trial today.
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Section -->
-  <section class="cta-section" id="cta">
-    <div class="container">
-      <h2 class="display-6">Ready to Start Your Journey?</h2>
-      <p>Join 500+ students and 1,500+ professionals breaking communication barriers worldwide</p>
-      
-      <div class="d-flex flex-wrap justify-content-center gap-3 mb-3">
-        <a href="#" class="btn btn-light">Start Learning for Free - 14 Days</a>
-        <a href="#" class="btn btn-outline-light">Become an Instructor</a>
-      </div>
-      
-      <small>No credit card required • Cancel anytime • 95% satisfaction rate</small>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="row">
-        
-        <!-- Brand Section -->
-        <div class="col-lg-3 col-md-6 mb-4">
-          <h5 style="color: #3580CF;">SignLearn Pro</h5>
-          <p>To create a world where communication is accessible to all, breaking down barriers through inclusive technology.</p>
-        </div>
-
-        <!-- Platform Links -->
-        <div class="col-lg-2 col-md-6 mb-4">
-          <h5>Platform</h5>
-          <ul>
-            <li><a href="#">Features</a></li>
-            <li><a href="#">For Students</a></li>
-            <li><a href="#">For Professionals</a></li>
-            <li><a href="#">Pricing</a></li>
-            <li><a href="#">Mobile App</a></li>
-          </ul>
-        </div>
-
-        <!-- Resources Links -->
-        <div class="col-lg-2 col-md-6 mb-4">
-          <h5>Resources</h5>
-          <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Success Stories</a></li>
-            <li><a href="#">Blog</a></li>
-            <li><a href="#">Help Center</a></li>
-            <li><a href="#">Community</a></li>
-          </ul>
-        </div>
-
-        <!-- Legal Links -->
-        <div class="col-lg-2 col-md-6 mb-4">
-          <h5>Legal</h5>
-          <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Service</a></li>
-            <li><a href="#">Accessibility</a></li>
-            <li><a href="#">Cookie Policy</a></li>
-            <li><a href="#">Contact Us</a></li>
-          </ul>
-        </div>
-
-        <!-- Social Media / Newsletter -->
-        <div class="col-lg-3 col-md-6 mb-4">
-          <h5>Stay Connected</h5>
-          <p>Subscribe to our newsletter for updates and learning tips.</p>
-          <div class="d-flex gap-2 mb-3">
-            <a href="#" class="text-light"><i class="bi bi-facebook" style="font-size: 1.5rem;"></i></a>
-            <a href="#" class="text-light"><i class="bi bi-twitter" style="font-size: 1.5rem;"></i></a>
-            <a href="#" class="text-light"><i class="bi bi-instagram" style="font-size: 1.5rem;"></i></a>
-            <a href="#" class="text-light"><i class="bi bi-linkedin" style="font-size: 1.5rem;"></i></a>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Footer Bottom -->
-      <div class="footer-bottom">
-        <p class="mb-0">© 2025, icom. All rights reserved. Built with ❤️ for the deaf and hard-of-hearing community.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            const modal = new bootstrap.Modal(document.getElementById('editModal'));
+            modal.show();
+        }
+    </script>
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
