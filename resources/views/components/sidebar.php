@@ -11,7 +11,6 @@ function renderSidebar($activePage = '') {
         ['label' => 'Account', 'href' => 'profile-settings.php'],
         ['label' => 'Accessibility', 'href' => 'settings-accessibility.php'],
         ['label' => 'Privacy & Security', 'href' => 'settings-privacy.php'],
-        ['label' => 'Subscription', 'href' => 'settings-subscription.php'],
     ];
 
     echo '<aside id="sidebar" class="sidebar hide">

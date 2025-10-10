@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../css/settings-privacy.scss">
+    <link rel="stylesheet" href="../css/settings-privacy.css">
     <title>Privacy & Security</title>
 </head>
 <body>
@@ -25,73 +25,125 @@
 
     <!-- Main Content -->
     <main class="content">
-    
-        <h3 class="fw-bold mb-4">Privacy & Security</h3>
-        <p class="text-muted mb-4">Manage your privacy settings and account security</p>
+        
+        <!-- Page Header -->
+        <div class="page-header mb-4">
+            <h3 class="fw-bold">Privacy & Security</h3>
+            <p class="text-muted">Manage your privacy settings and account security</p>
+        </div>
 
-        <!-- Profile Visibility -->
-        <div class="settings-card d-flex align-items-center justify-content-between">
-            <div>
-                <div class="fw-semibold">Profile Visibility</div>
-                <small class="text-muted">Control who can see your profile information</small>
+        <!-- Change Password Section -->
+        <div class="password-card">
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" class="form-control" id="currentPassword" 
+                           placeholder="Enter current password" required>
                 </div>
-                <select class="form-select w-auto">
-                    <option selected>Students and Professional</option>
-                    <option>Only Students</option>
-                    <option>Only Professionals</option>
-                    <option>Private</option>
-                </select>
-            </div>
 
-            <!-- Learning Progress Sharing -->
-            <div class="settings-card d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="fw-semibold">Learning Progress Sharing</div>
-                    <small class="text-muted">Allow others to see your learning achievements</small>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" class="form-control" id="newPassword" 
+                           placeholder="Enter new password" required>
                 </div>
-                <div class="form-check form-switch m-0">
-                    <input class="form-check-input" type="checkbox" checked>
-                </div>
-            </div>
 
-            <!-- Two-Factor Authentication -->
-            <div class="settings-card d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="fw-semibold">Two-Factor Authentication</div>
-                    <small class="text-muted">Add an extra layer of security to your account</small>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" 
+                           placeholder="Re-enter new password" required>
                 </div>
-                <div class="d-flex align-items-center gap-2">
-                    <div class="form-check form-switch m-0">
-                        <input class="form-check-input" type="checkbox">
+
+                <!-- Password Requirements -->
+                <div class="password-requirements">
+                    <div class="title">
+                        <i class="bi bi-info-circle"></i>
+                        Password Requirement
                     </div>
-                    <button class="btn btn-outline-secondary btn-sm">Setup</button>
+                    <ul>
+                        <li>Contains uppercase and lowercase letters</li>
+                        <li>At least 8 characters long</li>
+                        <li>Include at least one number</li>
+                        <li>Contains at least one special character</li>
+                    </ul>
                 </div>
-            </div>
 
-            <!-- Data Collection -->
-            <div class="settings-card d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="fw-semibold">Data Collection</div>
-                    <small class="text-muted">Allow anonymous usage data to improve the platform</small>
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-forgot">Forgot Password</button>
+                    <button type="submit" class="btn btn-update">Update Password</button>
                 </div>
-                <div class="form-check form-switch m-0">
-                    <input class="form-check-input" type="checkbox" checked>
-                </div>
-            </div>
-
-            <!-- Privacy Notice -->
-            <div class="privacy-notice mt-4">
-                <strong>Privacy Notice</strong><br>
-                Your learning data helps us improve gesture recognition and create better educational content. All data is anonymized and never shared with third parties.
-            </div>
+            </form>
         </div>
 
     </main>
+
     <script>
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             sidebar.classList.toggle('hide');
         }
+
+        // Change Password Form Handler
+        document.getElementById('changePasswordForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Validate passwords match
+            if (newPassword !== confirmPassword) {
+                alert('New passwords do not match!');
+                return;
+            }
+
+            // Validate password requirements
+            if (newPassword.length < 8) {
+                alert('Password must be at least 8 characters long!');
+                return;
+            }
+
+            if (!/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword)) {
+                alert('Password must contain both uppercase and lowercase letters!');
+                return;
+            }
+
+            if (!/[0-9]/.test(newPassword)) {
+                alert('Password must contain at least one number!');
+                return;
+            }
+
+            if (!/[!@#$%^&*(),.?":{}|<>]/.test(newPassword)) {
+                alert('Password must contain at least one special character!');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/change-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        // Add your auth token here if needed
+                        // 'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({
+                        current_password: currentPassword,
+                        new_password: newPassword
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Password updated successfully!');
+                    document.getElementById('changePasswordForm').reset();
+                } else {
+                    alert('Error: ' + (data.detail || 'Failed to update password'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error updating password. Please try again.');
+            }
+        });
     </script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>

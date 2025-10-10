@@ -1,24 +1,25 @@
 // Custom.scss
 // Option A: Include all of Bootstrap
 
-// Include any default variable overrides here (though functions won’t be available)
+// Include any default variable overrides here (though functions won't be available)
 
 @import "../../node_modules/bootstrap/scss/bootstrap";
 
 // Then add additional custom code here
 body {
-    background-color: #f8f9fa;
+    background: #f9fafb;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
 }
 
 .sidebar {
-    width:260px;
-    min-height:100vh;
-    background:#fff;
-    border-right:1px solid #e5e7eb;
-    padding:1.5rem 1rem;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
+    width: 260px;
+    min-height: 100vh;
+    background: #fff;
+    border-right: 1px solid #e5e7eb;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     position: fixed;
     top: 0;
     left: 0;
@@ -37,93 +38,377 @@ body {
 }
 
 .brand {
-    font-weight:700;
-    color:#1976d2;
-    font-size:1.3rem;
+    font-weight: 700;
+    color: #1976d2;
+    font-size: 1.3rem;
 }
 
 .pro-badge {
-    background:#e0f2fe;
-    color:#0284c7;
-    font-size:.7rem;
-    padding:2px 6px;
-    border-radius:8px;
-    margin-left:4px;
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: .7rem;
+    padding: 2px 6px;
+    border-radius: 8px;
+    margin-left: 4px;
 }
 
 .profile {
-    margin:1.2rem 0;
+    margin: 1.2rem 0;
 }
 
 .avatar {
-    width:46px; height:46px;
-    border-radius:50%;
-    background:#334155; color:#fff;
-    display:flex; align-items:center; justify-content:center;
-    font-weight:600; font-size:1rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #334155;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1rem;
 }
 
 .nav-section {
-    margin-top:2rem;
+    margin-top: 2rem;
 }
 
 .nav-section h6 {
-    font-size:.75rem; font-weight:600;
-    color:#6b7280; margin-bottom:.5rem;
-    text-transform:uppercase;
+    font-size: .75rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: .5rem;
+    text-transform: uppercase;
 }
 
 .nav-link {
-    color:#374151;
-    font-weight:500;
-    border-radius:8px;
+    color: #374151;
+    font-weight: 500;
+    border-radius: 8px;
 }
 
 .nav-link.active, .nav-link:hover {
-    background:#f3f4f6;
-    color:#1976d2;
+    background: #f3f4f6;
+    color: #1976d2;
 }
 
 .content {
-    padding:2rem;
-    margin-left:260px;
-    transition:
-    margin .3s;
+    padding: 2rem;
+    margin-left: 260px;
+    transition: margin .3s;
 }
 
+// Page Header Styling
+.page-header {
+    h3 {
+        color: #1f2937;
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+    }
+
+    p {
+        color: #6b7280;
+        font-size: 0.95rem;
+        margin-bottom: 0;
+    }
+}
+
+// Password Card Styling
+.password-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+
+    h5 {
+        color: #1f2937;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+}
+
+// Form Group Styling
+.form-group {
+    margin-bottom: 1.5rem;
+
+    label {
+        color: #374151;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+}
+
+// Form Control Styling
+.form-control {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+
+    &:focus {
+        border-color: #1976d2;
+        box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        outline: none;
+    }
+
+    &::placeholder {
+        color: #9ca3af;
+    }
+}
+
+.form-select {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+
+    &:focus {
+        border-color: #1976d2;
+        box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        outline: none;
+    }
+}
+
+// Password Requirements Box
+.password-requirements {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+
+    .title {
+        color: #1e40af;
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        i {
+            font-size: 1rem;
+        }
+    }
+
+    ul {
+        margin: 0;
+        padding-left: 1.25rem;
+        color: #1e40af;
+        font-size: 0.85rem;
+
+        li {
+            margin-bottom: 0.25rem;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+// Action Buttons
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+.btn-update {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 0.625rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: #1565c0;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.btn-forgot {
+    background: transparent;
+    color: #6b7280;
+    border: none;
+    padding: 0.625rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: #f3f4f6;
+        color: #374151;
+    }
+}
+
+// Settings Card (for other settings sections)
+.settings-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .fw-semibold {
+        color: #1f2937;
+        font-size: 0.95rem;
+    }
+
+    small {
+        color: #6b7280;
+        font-size: 0.85rem;
+    }
+
+    .form-check-input {
+        width: 2.5rem;
+        height: 1.25rem;
+        cursor: pointer;
+
+        &:checked {
+            background-color: #1976d2;
+            border-color: #1976d2;
+        }
+
+        &:focus {
+            border-color: #1976d2;
+            box-shadow: 0 0 0 0.25rem rgba(25, 118, 210, 0.25);
+        }
+    }
+}
+
+// Privacy Notice
+.privacy-notice {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 0.85rem;
+    color: #92400e;
+    line-height: 1.5;
+
+    strong {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #78350f;
+        font-size: 0.9rem;
+    }
+}
+
+// Mobile Responsiveness
 @media (max-width: 991.98px) {
     .content {
-        margin-left:0;
+        margin-left: 0;
         padding: 1.5rem 1rem;
+    }
+
+    .password-card {
+        padding: 1.5rem;
+    }
+
+    .action-buttons {
+        flex-direction: column-reverse;
+
+        .btn-update,
+        .btn-forgot {
+            width: 100%;
+        }
     }
 
     .settings-card {
         flex-direction: column !important;
         align-items: flex-start !important;
+
+        > *:last-child {
+            margin-top: 0.75rem;
+            width: 100%;
+        }
     }
 
-      .settings-card > *:last-child {
-        margin-top: 0.75rem;
-        width: 100%;
+    .page-header {
+        h3 {
+            font-size: 1.5rem;
+        }
     }
 }
 
-.settings-card {
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 1rem 1.25rem;
-    margin-bottom: 1rem;
+// Small Mobile Devices
+@media (max-width: 575.98px) {
+    .content {
+        padding: 1rem;
+    }
+
+    .password-card {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .password-requirements {
+        padding: 0.75rem;
+
+        .title {
+            font-size: 0.8rem;
+        }
+
+        ul {
+            font-size: 0.8rem;
+            padding-left: 1rem;
+        }
+    }
 }
 
-.privacy-notice {
-    border-radius: 8px;
-    border: 1px solid #fcd9b6;
-    background: #fff7ed;
-    padding: 1rem;
-    font-size: 0.9rem;
+// Tablet Devices
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .content {
+        padding: 2rem 1.5rem;
+    }
 }
 
-.privacy-notice strong {
-    color: #d97706;
+// Additional Utility Classes
+.text-muted {
+    color: #6b7280 !important;
+}
+
+.fw-semibold {
+    font-weight: 600 !important;
+}
+
+.fw-bold {
+    font-weight: 700 !important;
+}
+
+// Focus visible styles for accessibility
+*:focus-visible {
+    outline: 2px solid #1976d2;
+    outline-offset: 2px;
+}
+
+// Smooth transitions
+* {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
 }
