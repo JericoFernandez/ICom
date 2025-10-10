@@ -31,7 +31,7 @@
             </div>
 
             <div class="d-flex gap-2">
-                <button class="btn btn-edit flex-grow-1">
+                <button class="btn btn-edit flex-grow-1" data-bs-target="#editModal">
                     <i class="bi bi-pencil me-1"></i> Edit
                 </button>
                 <button class="btn btn-outline-secondary">
@@ -275,3 +275,99 @@
         </div>
     </div>
 </div> -->
+
+
+<!-- Edit Material Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="editModalLabel">
+                        <i class="bi bi-pencil me-2"></i>Edit Learning Material
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editMaterialForm" enctype="multipart/form-data">
+                        <input type="hidden" id="editMaterialId" name="material_id">
+                        
+                        <div class="mb-3">
+                            <label for="editMaterialTitle" class="form-label fw-semibold">
+                                Material Title <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="editMaterialTitle" name="title" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="editMaterialType" class="form-label fw-semibold">
+                                Material Type <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="editMaterialType" name="file_type" required>
+                                <option value="">Select type</option>
+                                <option value="video">Video</option>
+                                <option value="image">Image</option>
+                                <option value="pdf">PDF Document</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="editMaterialDescription" class="form-label fw-semibold">Description</label>
+                            <textarea class="form-control" id="editMaterialDescription" name="description" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Current Material Preview</label>
+                            <div class="border rounded" style="background: #f9fafb; padding: 1rem;">
+                                <div id="materialPreview" class="material-preview">
+                                    <i class="bi bi-file-earmark text-secondary" style="font-size: 3rem;"></i>
+                                </div>
+                                <div class="mt-2 text-center">
+                                    <small class="text-muted">
+                                        <i class="bi bi-file-earmark me-1"></i>
+                                        <span id="currentFileName">filename.pdf</span>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="editMaterialFile" class="form-label fw-semibold">
+                                Replace File (Optional)
+                            </label>
+                            <input type="file" class="form-control" id="editMaterialFile" name="file">
+                            <div class="form-text">Leave empty to keep current file</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="editMaterialThumbnail" class="form-label fw-semibold">
+                                Update Thumbnail (Optional)
+                            </label>
+                            <input type="file" class="form-control" id="editMaterialThumbnail" name="thumbnail" accept="image/*">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="editMaterialTags" class="form-label fw-semibold">Tags</label>
+                            <input type="text" class="form-control" id="editMaterialTags" name="tags" placeholder="Enter tags separated by commas">
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="editMakePublic" name="is_public">
+                            <label class="form-check-label" for="editMakePublic">
+                                Make this material publicly accessible
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger me-auto" onclick="deleteMaterial()">
+                        <i class="bi bi-trash me-2"></i>Delete Material
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="updateMaterial()">
+                        <i class="bi bi-check-lg me-2"></i>Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
