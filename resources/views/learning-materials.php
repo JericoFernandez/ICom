@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../css/learning-material.css">
     <title>Learning Materials</title>
 </head>
@@ -305,18 +305,21 @@
 
 
 //Fetch materials
+const BASE_URL = "http://127.0.0.1:8000"; // Your backend URL
+
+// Fetch all materials
 async function fetchMaterials() {
-    const userId = localStorage.getItem("user_id"); // current logged-in prof
-    const materialsContainer = document.querySelector(".row"); // where you included material-cards.php
+    const userId = localStorage.getItem("user_id");
+    const materialsContainer = document.querySelector(".row");
 
     try {
-        const response = await fetch(`http://127.0.0.1:8000/materials/${userId}/materials`);
+        const response = await fetch(`${BASE_URL}/materials/${userId}/materials`);
         const materials = await response.json();
 
-        // Clear old content
+        // Clear previous cards
         materialsContainer.innerHTML = "";
 
-        if (materials.length === 0) {
+        if (!materials || materials.length === 0) {
             materialsContainer.innerHTML = `
                 <div class="text-center text-muted py-5">
                     <i class="bi bi-folder2-open fs-1 d-block mb-3"></i>
@@ -326,28 +329,34 @@ async function fetchMaterials() {
             return;
         }
 
-        // Loop through and display cards
-        materials.forEach((material) => {
-            const card = document.createElement("div");
-            card.className = "col-md-3 mb-4";
+        materials.forEach(material => {
+            const filePath = material.file_path.startsWith("/") ? material.file_path : "/" + material.file_path;
+            const fileUrl = `${BASE_URL}${filePath}`;
 
             let previewHTML = "";
-            if (material.file_type === "image") {
-                previewHTML = `<img src="${material.file_path}" class="card-img-top" style="height:200px;object-fit:cover;">`;
-            } else if (material.file_type === "video") {
-                previewHTML = `<video src="${material.file_path}" class="card-img-top" controls style="height:200px;object-fit:cover;"></video>`;
-            } else if (material.file_type === "pdf") {
-                previewHTML = `
-                    <div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
-                        <i class="bi bi-file-earmark-pdf text-danger fs-1"></i>
-                    </div>`;
-            } else {
-                previewHTML = `
-                    <div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
-                        <i class="bi bi-file-earmark fs-1 text-secondary"></i>
-                    </div>`;
+
+            switch (material.file_type) {
+                case "image":
+                    previewHTML = `<img src="${fileUrl}" class="card-img-top" alt="${material.title}" style="height:200px;object-fit:cover;border-top-left-radius:.5rem;border-top-right-radius:.5rem;">`;
+                    break;
+                case "video":
+                    previewHTML = `<video src="${fileUrl}" class="card-img-top" controls style="height:200px;object-fit:cover;border-top-left-radius:.5rem;border-top-right-radius:.5rem;"></video>`;
+                    break;
+                case "pdf":
+                    previewHTML = `<div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
+                                        <i class="bi bi-file-earmark-pdf text-danger fs-1"></i>
+                                   </div>`;
+                    break;
+                default:
+                    previewHTML = `<div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
+                                        <i class="bi bi-file-earmark text-secondary fs-1"></i>
+                                   </div>`;
             }
 
+            const safeMaterial = JSON.stringify(material).replace(/"/g, "&quot;");
+
+            const card = document.createElement("div");
+            card.className = "col-md-3 mb-4";
             card.innerHTML = `
                 <div class="card shadow-sm border-0 h-100">
                     ${previewHTML}
@@ -355,7 +364,9 @@ async function fetchMaterials() {
                         <h6 class="fw-bold">${material.title}</h6>
                         <p class="text-muted small mb-1">${material.description || "No description"}</p>
                         <div class="d-flex justify-content-between align-items-center">
-                            <button class="btn btn-sm btn-outline-primary" onclick='openEditModal(${material.id}, ${JSON.stringify(material).replace(/'/g, "&apos;")})'>
+                            <button class="btn btn-sm btn-outline-primary" 
+                                    onclick="openEditModal(${material.id}, JSON.parse(this.dataset.material))"
+                                    data-material="${safeMaterial}">
                                 <i class="bi bi-pencil"></i>
                             </button>
                             <small class="text-muted">${material.file_type.toUpperCase()}</small>
@@ -363,13 +374,12 @@ async function fetchMaterials() {
                     </div>
                 </div>
             `;
-
             materialsContainer.appendChild(card);
         });
 
     } catch (error) {
         console.error("Error fetching materials:", error);
-        alert("Error fetching materials. Please check your server.");
+        alert("Error fetching materials. Check backend server.");
     }
 }
 
@@ -446,8 +456,7 @@ async function deleteMaterial() {
 
 
     // Open Edit Modal with Material Data
-    function openEditModal(materialId, materialData) {
-    // ✅ Set IDs and titles so edit & delete work
+ function openEditModal(materialId, materialData) {
     document.getElementById('editMaterialId').value = materialId;
     document.getElementById('editMaterialTitle').value = materialData.title || '';
     document.getElementById('editMaterialType').value = materialData.file_type || '';
@@ -456,35 +465,41 @@ async function deleteMaterial() {
     document.getElementById('editMakePublic').checked = materialData.is_public || false;
     document.getElementById('currentFileName').textContent = materialData.file_name || materialData.title || '';
 
-    // ✅ Fix preview logic
     const previewContainer = document.getElementById('materialPreview');
-    previewContainer.innerHTML = '';
+    previewContainer.innerHTML = "";
 
-    if (materialData.file_type === 'video') {
-        const video = document.createElement('video');
-        video.controls = true;
-        video.style.width = '100%';
-        video.style.height = '100%';
-        video.style.objectFit = 'contain';
-        video.src = materialData.file_path;
-        previewContainer.appendChild(video);
-    } else if (materialData.file_type === 'image') {
-        const img = document.createElement('img');
-        img.style.width = '100%';
-        img.style.height = '100%';
-        img.style.objectFit = 'contain';
-        img.src = materialData.thumbnail || materialData.file_path;
-        previewContainer.appendChild(img);
-    } else if (materialData.file_type === 'pdf') {
-        const icon = document.createElement('i');
-        icon.className = 'bi bi-file-earmark-pdf text-danger';
-        icon.style.fontSize = '4rem';
-        previewContainer.appendChild(icon);
-    } else {
-        const icon = document.createElement('i');
-        icon.className = 'bi bi-file-earmark text-secondary';
-        icon.style.fontSize = '4rem';
-        previewContainer.appendChild(icon);
+    const filePath = (materialData.thumbnail || materialData.file_path).startsWith("/") ? (materialData.thumbnail || materialData.file_path) : "/" + (materialData.thumbnail || materialData.file_path);
+    const fileUrl = `${BASE_URL}${filePath}`;
+
+    switch (materialData.file_type) {
+        case "image":
+            const img = document.createElement("img");
+            img.src = fileUrl;
+            img.style.width = "100%";
+            img.style.height = "100%";
+            img.style.objectFit = "contain";
+            previewContainer.appendChild(img);
+            break;
+        case "video":
+            const video = document.createElement("video");
+            video.src = `${BASE_URL}${materialData.file_path.startsWith("/") ? materialData.file_path : "/" + materialData.file_path}`;
+            video.controls = true;
+            video.style.width = "100%";
+            video.style.height = "100%";
+            video.style.objectFit = "contain";
+            previewContainer.appendChild(video);
+            break;
+        case "pdf":
+            const pdfIcon = document.createElement("i");
+            pdfIcon.className = "bi bi-file-earmark-pdf text-danger";
+            pdfIcon.style.fontSize = "4rem";
+            previewContainer.appendChild(pdfIcon);
+            break;
+        default:
+            const fileIcon = document.createElement("i");
+            fileIcon.className = "bi bi-file-earmark text-secondary";
+            fileIcon.style.fontSize = "4rem";
+            previewContainer.appendChild(fileIcon);
     }
 
     const modal = new bootstrap.Modal(document.getElementById('editModal'));
