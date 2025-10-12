@@ -20,13 +20,14 @@ function renderSidebar($activePage = '', $username = 'Guest', $role = 'User') {
                 <button class="btn d-lg-none" onclick="toggleSidebar()"><i class="bi bi-x-lg"></i></button>
             </div>
 
-            <div class="profile d-flex align-items-center gap-3">
-                <div class="avatar">JS</div>
-                <div>
-                    <div class="fw-semibold">'.htmlspecialchars($username).'</div>
-                    <small class="text-muted">'.htmlspecialchars($role).'</small>
-                </div>
-            </div>
+           <div class="profile d-flex align-items-center gap-3">
+    <div class="avatar" id="sidebar-avatar">--</div>
+    <div>
+        <div class="fw-semibold" id="sidebar-name">Guest</div>
+        <small class="text-muted" id="sidebar-role">User</small>
+    </div>
+</div>
+
 
             <div class="nav-section">
                 <h6>Main</h6>

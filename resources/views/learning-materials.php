@@ -180,6 +180,7 @@
                 <div class="modal-body">
                     <form id="editMaterialForm" enctype="multipart/form-data">
                         <input type="hidden" id="editMaterialId" name="material_id">
+                        <input type="hidden" id="editCurrentFilePath" name="current_file_path">
                         
                         <div class="mb-3">
                             <label for="editMaterialTitle" class="form-label fw-semibold">
@@ -383,7 +384,7 @@ async function fetchMaterials() {
     }
 }
 
-       // ✅ Update Material Function (Fixed for FastAPI)
+
 // ✅ Update Material Function (Updated for new FastAPI route)
 async function updateMaterial() {
     const form = document.getElementById('editMaterialForm');
@@ -395,15 +396,34 @@ async function updateMaterial() {
 
     const materialId = document.getElementById('editMaterialId').value;
     const formData = new FormData(form);
-    formData.append("user_id", localStorage.getItem("user_id")); // attach the current user ID
+    formData.append("uploaded_by", localStorage.getItem("user_id")); // attach current user ID
+
+     // Only append the file if a new one is selected
+    const fileInput = document.getElementById('editMaterialFile'); // your file input ID
+    if (fileInput && fileInput.files.length > 0) {
+        formData.append("file", fileInput.files[0]);
+    }
+
+    const token = localStorage.getItem("token");
+    if (!token) {
+        console.warn("No token found, user not logged in");
+        document.getElementById("sidebar-name").textContent = "Guest";
+        document.getElementById("sidebar-role").textContent = "User";
+        document.getElementById("sidebar-avatar").textContent = "--";
+        return;
+    }
 
     try {
         const response = await fetch(`http://127.0.0.1:8000/materials/${materialId}`, {
             method: "PUT",
+            headers: {
+                "Authorization": "Bearer " + token
+            },
             body: formData
         });
 
-        const data = await response.json();
+        // Check if response is JSON
+        const data = await response.json().catch(() => ({}));
 
         if (response.ok) {
             alert("✅ Material updated successfully!");
@@ -411,6 +431,8 @@ async function updateMaterial() {
             modal.hide();
             form.reset();
             fetchMaterials(); // refresh material list
+        } else if (response.status === 401) {
+            alert("⚠️ Unauthorized: Your session may have expired. Please log in again.");
         } else {
             alert("⚠️ Error: " + (data.detail || "Failed to update material"));
         }
@@ -457,7 +479,9 @@ async function deleteMaterial() {
 
     // Open Edit Modal with Material Data
  function openEditModal(materialId, materialData) {
-    document.getElementById('editMaterialId').value = materialId;
+    
+     document.getElementById('editMaterialId').value = materialId;
+    document.getElementById('editCurrentFilePath').value = materialData.file_path || '';
     document.getElementById('editMaterialTitle').value = materialData.title || '';
     document.getElementById('editMaterialType').value = materialData.file_type || '';
     document.getElementById('editMaterialDescription').value = materialData.description || '';
@@ -510,6 +534,36 @@ async function deleteMaterial() {
 document.addEventListener("DOMContentLoaded", () => {
     fetchMaterials();
 });
+
+//fetch user
+async function fetchUser() {
+    const API_BASE_URL = "http://127.0.0.1:8000";
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/auth/me`, {
+            headers: {
+                "Authorization": "Bearer " + localStorage.getItem("token")
+            }
+        });
+
+        if (!res.ok) throw new Error("Failed to fetch user");
+
+        const user = await res.json();
+
+        document.getElementById("sidebar-name").textContent = user.username;
+        document.getElementById("sidebar-role").textContent = user.is_professional ? "Professional Teacher" : "User";
+        document.getElementById("sidebar-avatar").textContent = user.username.slice(0, 2).toUpperCase();
+
+    } catch (err) {
+        console.error("Error fetching user:", err);
+        document.getElementById("sidebar-name").textContent = "Guest";
+        document.getElementById("sidebar-role").textContent = "User";
+        document.getElementById("sidebar-avatar").textContent = "--";
+    }
+}
+
+// Call it once the page loads
+document.addEventListener("DOMContentLoaded", fetchUser);
 
     </script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
