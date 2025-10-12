@@ -49,6 +49,7 @@
             sidebar.classList.toggle('hide');
         }
     </script>
+    <script src="../../db_connector/sidebar.js"></script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

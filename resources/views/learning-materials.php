@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../css/learning-material.css">
     <title>Learning Materials</title>
 </head>
@@ -180,6 +180,7 @@
                 <div class="modal-body">
                     <form id="editMaterialForm" enctype="multipart/form-data">
                         <input type="hidden" id="editMaterialId" name="material_id">
+                        <input type="hidden" id="editCurrentFilePath" name="current_file_path">
                         
                         <div class="mb-3">
                             <label for="editMaterialTitle" class="form-label fw-semibold">
@@ -269,170 +270,301 @@
         }
 
         // Publish Material Function
-        async function publishMaterial() {
-            const form = document.getElementById('publishMaterialForm');
-            
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
-            }
+    async function publishMaterial() {
+    const form = document.getElementById('publishMaterialForm');
 
-            const formData = new FormData(form);
-            
-            try {
-                const response = await fetch('/api/materials', {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        // Add your auth token here if needed
-                        // 'Authorization': 'Bearer ' + localStorage.getItem('token')
-                    }
-                });
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
 
-                const data = await response.json();
+    const formData = new FormData(form);
+    formData.append("user_id", localStorage.getItem("user_id"));
 
-                if (response.ok) {
-                    alert('Material published successfully!');
-                    const modal = bootstrap.Modal.getInstance(document.getElementById('publishModal'));
-                    modal.hide();
-                    form.reset();
-                    // Reload the page or update the materials list
-                    location.reload();
-                } else {
-                    alert('Error: ' + (data.detail || 'Failed to publish material'));
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Error publishing material. Please try again.');
-            }
+    try {
+        const response = await fetch("http://127.0.0.1:8000/materials/", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert("✅ Material published successfully!");
+            const modal = bootstrap.Modal.getInstance(document.getElementById('publishModal'));
+            modal.hide();
+            form.reset();
+            location.reload();
+        } else {
+            alert("⚠️ Error: " + (data.detail || "Failed to publish material"));
+        }
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Error publishing material. Please try again.");
+    }
+}
+
+
+//Fetch materials
+const BASE_URL = "http://127.0.0.1:8000"; // Your backend URL
+
+// Fetch all materials
+async function fetchMaterials() {
+    const userId = localStorage.getItem("user_id");
+    const materialsContainer = document.querySelector(".row");
+
+    try {
+        const response = await fetch(`${BASE_URL}/materials/${userId}/materials`);
+        const materials = await response.json();
+
+        // Clear previous cards
+        materialsContainer.innerHTML = "";
+
+        if (!materials || materials.length === 0) {
+            materialsContainer.innerHTML = `
+                <div class="text-center text-muted py-5">
+                    <i class="bi bi-folder2-open fs-1 d-block mb-3"></i>
+                    <p>No materials uploaded yet.</p>
+                </div>
+            `;
+            return;
         }
 
-        // Update Material Function
-        async function updateMaterial() {
-            const form = document.getElementById('editMaterialForm');
-            
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
+        materials.forEach(material => {
+            const filePath = material.file_path.startsWith("/") ? material.file_path : "/" + material.file_path;
+            const fileUrl = `${BASE_URL}${filePath}`;
+
+            let previewHTML = "";
+
+            switch (material.file_type) {
+                case "image":
+                    previewHTML = `<img src="${fileUrl}" class="card-img-top" alt="${material.title}" style="height:200px;object-fit:cover;border-top-left-radius:.5rem;border-top-right-radius:.5rem;">`;
+                    break;
+                case "video":
+                    previewHTML = `<video src="${fileUrl}" class="card-img-top" controls style="height:200px;object-fit:cover;border-top-left-radius:.5rem;border-top-right-radius:.5rem;"></video>`;
+                    break;
+                case "pdf":
+                    previewHTML = `<div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
+                                        <i class="bi bi-file-earmark-pdf text-danger fs-1"></i>
+                                   </div>`;
+                    break;
+                default:
+                    previewHTML = `<div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
+                                        <i class="bi bi-file-earmark text-secondary fs-1"></i>
+                                   </div>`;
             }
 
-            const materialId = document.getElementById('editMaterialId').value;
-            const formData = new FormData(form);
-            
-            try {
-                const response = await fetch(`/api/materials/${materialId}`, {
-                    method: 'PUT',
-                    body: formData,
-                    headers: {
-                        // Add your auth token here if needed
-                        // 'Authorization': 'Bearer ' + localStorage.getItem('token')
-                    }
-                });
+            const safeMaterial = JSON.stringify(material).replace(/"/g, "&quot;");
 
-                const data = await response.json();
+            const card = document.createElement("div");
+            card.className = "col-md-3 mb-4";
+            card.innerHTML = `
+                <div class="card shadow-sm border-0 h-100">
+                    ${previewHTML}
+                    <div class="card-body">
+                        <h6 class="fw-bold">${material.title}</h6>
+                        <p class="text-muted small mb-1">${material.description || "No description"}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button class="btn btn-sm btn-outline-primary" 
+                                    onclick="openEditModal(${material.id}, JSON.parse(this.dataset.material))"
+                                    data-material="${safeMaterial}">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <small class="text-muted">${material.file_type.toUpperCase()}</small>
+                        </div>
+                    </div>
+                </div>
+            `;
+            materialsContainer.appendChild(card);
+        });
 
-                if (response.ok) {
-                    alert('Material updated successfully!');
-                    const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
-                    modal.hide();
-                    // Reload the page or update the materials list
-                    location.reload();
-                } else {
-                    alert('Error: ' + (data.detail || 'Failed to update material'));
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Error updating material. Please try again.');
-            }
+    } catch (error) {
+        console.error("Error fetching materials:", error);
+        alert("Error fetching materials. Check backend server.");
+    }
+}
+
+
+// ✅ Update Material Function (Updated for new FastAPI route)
+async function updateMaterial() {
+    const form = document.getElementById('editMaterialForm');
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const materialId = document.getElementById('editMaterialId').value;
+    const formData = new FormData(form);
+    formData.append("uploaded_by", localStorage.getItem("user_id")); // attach current user ID
+
+     // Only append the file if a new one is selected
+    const fileInput = document.getElementById('editMaterialFile'); // your file input ID
+    if (fileInput && fileInput.files.length > 0) {
+        formData.append("file", fileInput.files[0]);
+    }
+
+    const token = localStorage.getItem("token");
+    if (!token) {
+        console.warn("No token found, user not logged in");
+        document.getElementById("sidebar-name").textContent = "Guest";
+        document.getElementById("sidebar-role").textContent = "User";
+        document.getElementById("sidebar-avatar").textContent = "--";
+        return;
+    }
+
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/materials/${materialId}`, {
+            method: "PUT",
+            headers: {
+                "Authorization": "Bearer " + token
+            },
+            body: formData
+        });
+
+        // Check if response is JSON
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+            alert("✅ Material updated successfully!");
+            const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+            modal.hide();
+            form.reset();
+            fetchMaterials(); // refresh material list
+        } else if (response.status === 401) {
+            alert("⚠️ Unauthorized: Your session may have expired. Please log in again.");
+        } else {
+            alert("⚠️ Error: " + (data.detail || "Failed to update material"));
         }
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Error updating material. Please try again.");
+    }
+}
 
-        // Delete Material Function
-        async function deleteMaterial() {
-            if (!confirm('Are you sure you want to delete this material? This action cannot be undone.')) {
-                return;
-            }
 
-            const materialId = document.getElementById('editMaterialId').value;
-            
-            try {
-                const response = await fetch(`/api/materials/${materialId}`, {
-                    method: 'DELETE',
-                    headers: {
-                        // Add your auth token here if needed
-                        // 'Authorization': 'Bearer ' + localStorage.getItem('token')
-                    }
-                });
 
-                const data = await response.json();
+     // ✅ Delete Material Function (Updated for FastAPI)
+async function deleteMaterial() {
+    if (!confirm("Are you sure you want to delete this material? This action cannot be undone.")) {
+        return;
+    }
 
-                if (response.ok) {
-                    alert('Material deleted successfully!');
-                    const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
-                    modal.hide();
-                    // Reload the page or update the materials list
-                    location.reload();
-                } else {
-                    alert('Error: ' + (data.detail || 'Failed to delete material'));
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Error deleting material. Please try again.');
-            }
+    const materialId = document.getElementById("editMaterialId").value;
+    const userId = localStorage.getItem("user_id");
+
+    try {
+        const response = await fetch(`http://127.0.0.1:8000/materials/${materialId}?user_id=${userId}`, {
+            method: "DELETE",
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert("🗑️ Material deleted successfully!");
+            const modal = bootstrap.Modal.getInstance(document.getElementById("editModal"));
+            modal.hide();
+
+            // Refresh the material list dynamically
+            fetchMaterials();
+        } else {
+            alert("⚠️ Error: " + (data.detail || "Failed to delete material"));
         }
+    } catch (error) {
+        console.error("Error deleting material:", error);
+        alert("Error deleting material. Please try again.");
+    }
+}
 
-        // Open Edit Modal with Material Data
-        function openEditModal(materialId, materialData) {
-            document.getElementById('editMaterialId').value = materialId;
-            document.getElementById('editMaterialTitle').value = materialData.title;
-            document.getElementById('editMaterialType').value = materialData.type;
-            document.getElementById('editMaterialDescription').value = materialData.description || '';
-            document.getElementById('editMaterialTags').value = materialData.tags || '';
-            document.getElementById('editMakePublic').checked = materialData.isPublic;
-            document.getElementById('currentFileName').textContent = materialData.fileName;
-            
-            // Update preview based on material type
-            const previewContainer = document.getElementById('materialPreview');
-            previewContainer.innerHTML = '';
-            
-            if (materialData.type === 'video') {
-                const video = document.createElement('video');
-                video.controls = true;
-                video.style.width = '100%';
-                video.style.height = '100%';
-                video.style.objectFit = 'contain';
-                video.src = materialData.videoUrl || materialData.filePath;
-                previewContainer.appendChild(video);
-            } else if (materialData.type === 'image') {
-                const img = document.createElement('img');
-                img.style.width = '100%';
-                img.style.height = '100%';
-                img.style.objectFit = 'contain';
-                img.src = materialData.thumbnail || materialData.filePath;
-                previewContainer.appendChild(img);
-            } else if (materialData.type === 'pdf') {
-                if (materialData.thumbnail) {
-                    const img = document.createElement('img');
-                    img.style.width = '100%';
-                    img.style.height = '100%';
-                    img.style.objectFit = 'contain';
-                    img.src = materialData.thumbnail;
-                    previewContainer.appendChild(img);
-                } else {
-                    const icon = document.createElement('i');
-                    icon.className = 'bi bi-file-earmark-pdf text-danger';
-                    icon.style.fontSize = '4rem';
-                    previewContainer.appendChild(icon);
-                }
-            } else {
-                const icon = document.createElement('i');
-                icon.className = 'bi bi-file-earmark text-secondary';
-                icon.style.fontSize = '4rem';
-                previewContainer.appendChild(icon);
+
+    // Open Edit Modal with Material Data
+ function openEditModal(materialId, materialData) {
+    
+     document.getElementById('editMaterialId').value = materialId;
+    document.getElementById('editCurrentFilePath').value = materialData.file_path || '';
+    document.getElementById('editMaterialTitle').value = materialData.title || '';
+    document.getElementById('editMaterialType').value = materialData.file_type || '';
+    document.getElementById('editMaterialDescription').value = materialData.description || '';
+    document.getElementById('editMaterialTags').value = materialData.tags || '';
+    document.getElementById('editMakePublic').checked = materialData.is_public || false;
+    document.getElementById('currentFileName').textContent = materialData.file_name || materialData.title || '';
+
+    const previewContainer = document.getElementById('materialPreview');
+    previewContainer.innerHTML = "";
+
+    const filePath = (materialData.thumbnail || materialData.file_path).startsWith("/") ? (materialData.thumbnail || materialData.file_path) : "/" + (materialData.thumbnail || materialData.file_path);
+    const fileUrl = `${BASE_URL}${filePath}`;
+
+    switch (materialData.file_type) {
+        case "image":
+            const img = document.createElement("img");
+            img.src = fileUrl;
+            img.style.width = "100%";
+            img.style.height = "100%";
+            img.style.objectFit = "contain";
+            previewContainer.appendChild(img);
+            break;
+        case "video":
+            const video = document.createElement("video");
+            video.src = `${BASE_URL}${materialData.file_path.startsWith("/") ? materialData.file_path : "/" + materialData.file_path}`;
+            video.controls = true;
+            video.style.width = "100%";
+            video.style.height = "100%";
+            video.style.objectFit = "contain";
+            previewContainer.appendChild(video);
+            break;
+        case "pdf":
+            const pdfIcon = document.createElement("i");
+            pdfIcon.className = "bi bi-file-earmark-pdf text-danger";
+            pdfIcon.style.fontSize = "4rem";
+            previewContainer.appendChild(pdfIcon);
+            break;
+        default:
+            const fileIcon = document.createElement("i");
+            fileIcon.className = "bi bi-file-earmark text-secondary";
+            fileIcon.style.fontSize = "4rem";
+            previewContainer.appendChild(fileIcon);
+    }
+
+    const modal = new bootstrap.Modal(document.getElementById('editModal'));
+    modal.show();
+}
+
+        // ✅ Automatically load materials when page loads
+document.addEventListener("DOMContentLoaded", () => {
+    fetchMaterials();
+});
+
+//fetch user
+async function fetchUser() {
+    const API_BASE_URL = "http://127.0.0.1:8000";
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/auth/me`, {
+            headers: {
+                "Authorization": "Bearer " + localStorage.getItem("token")
             }
-            
-            const modal = new bootstrap.Modal(document.getElementById('editModal'));
-            modal.show();
-        }
+        });
+
+        if (!res.ok) throw new Error("Failed to fetch user");
+
+        const user = await res.json();
+
+        document.getElementById("sidebar-name").textContent = user.username;
+        document.getElementById("sidebar-role").textContent = user.is_professional ? "Professional Teacher" : "User";
+        document.getElementById("sidebar-avatar").textContent = user.username.slice(0, 2).toUpperCase();
+
+    } catch (err) {
+        console.error("Error fetching user:", err);
+        document.getElementById("sidebar-name").textContent = "Guest";
+        document.getElementById("sidebar-role").textContent = "User";
+        document.getElementById("sidebar-avatar").textContent = "--";
+    }
+}
+
+// Call it once the page loads
+document.addEventListener("DOMContentLoaded", fetchUser);
+
     </script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
