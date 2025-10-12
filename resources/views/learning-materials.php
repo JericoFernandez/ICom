@@ -257,17 +257,51 @@
         // ✅ Publish Material Function
         async function publishMaterial() {
             const form = document.getElementById('publishMaterialForm');
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
-            }
+
+            
+             if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+     const materialTypeSelect = document.getElementById("materialType");
+    const materialFileInput = document.getElementById("materialFile");
+    const file = materialFileInput.files[0];
+    const selectedType = materialTypeSelect.value;
+
+    // --- File type validation ---
+    function getFileExtension(filename) {
+        return filename.split('.').pop().toLowerCase();
+    }
+
+    function isValidFile(file, type) {
+        if (!file) return false; // no file selected
+        const ext = getFileExtension(file.name);
+        const mime = file.type;
+
+        switch (type) {
+            case "video":
+                return ["mp4", "mov", "avi", "mkv"].includes(ext) && mime.startsWith("video/");
+            case "image":
+                return ["jpg", "jpeg", "png", "gif"].includes(ext) && mime.startsWith("image/");
+            case "pdf":
+                return ext === "pdf" && mime === "application/pdf";
+            default:
+                return true; // allow "other"
+        }
+    }
+
+    if (!isValidFile(file, selectedType)) {
+        alert("⚠️ Please select a correct file for the selected type!");
+        return; // stop publishing
+    }
 
             const formData = new FormData(form);
             formData.append("user_id", localStorage.getItem("user_id"));
             
             // ✅ Explicitly add is_public value from checkbox
             const isPublicCheckbox = document.getElementById('makePublic');
-            formData.set("is_public", isPublicCheckbox.checked);
+            formData.set("is_public", isPublicCheckbox.checked ? "true" : "false");
 
             try {
                 const response = await fetch(`${BASE_URL}/materials/`, {
@@ -444,7 +478,7 @@
             formData.append("title", document.getElementById('editMaterialTitle').value);
             formData.append("description", document.getElementById('editMaterialDescription').value || "");
             formData.append("file_type", document.getElementById('editMaterialType').value);
-            formData.append("is_public", document.getElementById('editMakePublic').checked);
+            formData.append("is_public", document.getElementById('editMakePublic').checked ? "true" : "false");
             formData.append("uploaded_by", localStorage.getItem("user_id"));
             formData.append("current_file_path", document.getElementById('editCurrentFilePath').value);
 
