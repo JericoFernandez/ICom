@@ -28,7 +28,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const API_BASE_URL = 'http://localhost:8001'; // Change to your API URL
+        const API_BASE_URL = 'http://localhost:8000'; // Change to your API URL
 
         // Format timestamp to relative time
         function formatTimeAgo(timestamp) {

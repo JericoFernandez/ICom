@@ -1,5 +1,5 @@
 <?php
-function renderSidebar($activePage = '') {
+function renderSidebar($activePage = '', $username = 'Guest', $role = 'User') {
     // Define sidebar links
     $navMain = [
         ['label' => 'Dashboard', 'icon' => 'bar-chart', 'href' => 'professor-dashboard.php', 'badge' => ''],
@@ -23,8 +23,8 @@ function renderSidebar($activePage = '') {
             <div class="profile d-flex align-items-center gap-3">
                 <div class="avatar">JS</div>
                 <div>
-                    <div class="fw-semibold">Jacky Sangrones</div>
-                    <small class="text-muted">Professional Teacher</small>
+                    <div class="fw-semibold">'.htmlspecialchars($username).'</div>
+                    <small class="text-muted">'.htmlspecialchars($role).'</small>
                 </div>
             </div>
 
