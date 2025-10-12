@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   fetch(`${API_BASE_URL}/auth/me`, {
     headers: { 
-      "Authorization": "Bearer " + localStorage.getItem("token")
+      "Authorization": "Bearer " + localStorage.getItem("access_token")
     }
   })
     .then(res => {

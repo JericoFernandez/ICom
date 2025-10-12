@@ -9,8 +9,7 @@ function renderSidebar($activePage = '', $username = 'Guest', $role = 'User') {
     // Account Section (Settings will have sub-items)
     $navAccount = [
         ['label' => 'Account', 'href' => 'profile-settings.php'],
-        ['label' => 'Accessibility', 'href' => 'settings-accessibility.php'],
-        ['label' => 'Privacy & Security', 'href' => 'settings-privacy.php'],
+
     ];
 
     echo '<aside id="sidebar" class="sidebar hide">
@@ -36,9 +35,9 @@ function renderSidebar($activePage = '', $username = 'Guest', $role = 'User') {
                         $active = ($activePage == $nav['href']) ? 'active' : '';
                         echo '<li><a href="'.$nav['href'].'" class="nav-link '.$active.' d-flex justify-content-between align-items-center">
                                 <span><i class="bi bi-'.$nav['icon'].' me-2"></i> '.$nav['label'].'</span>';
-                        if(!empty($nav['badge'])){
-                            echo '<span class="badge rounded-pill bg-primary">'.$nav['badge'].'</span>';
-                        }
+                        // if(!empty($nav['badge'])){
+                        //     echo '<span class="badge rounded-pill bg-primary">'.$nav['badge'].'</span>';
+                        // }
                         echo '</a></li>';
                     }
     echo        '</ul>
@@ -65,7 +64,7 @@ function renderSidebar($activePage = '', $username = 'Guest', $role = 'User') {
                         </li>';
 
                     // Help (outside dropdown)
-                    echo '<li><a href="help-support.php" class="nav-link '.($activePage == "help-support.php" ? "active" : "").'"><i class="bi bi-question-circle text-danger me-2"></i> Help & Support</a></li>';
+                    // echo '<li><a href="help-support.php" class="nav-link '.($activePage == "help-support.php" ? "active" : "").'"><i class="bi bi-question-circle text-danger me-2"></i> Help & Support</a></li>';
 
     echo        '</ul>
             </div>

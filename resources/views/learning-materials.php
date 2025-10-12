@@ -16,16 +16,13 @@
             <span class="fw-bold">Professor Dashboard</span>
         </div>
     </nav>
-
     <?php
         include 'components/sidebar.php';
         $currentPage = basename($_SERVER['PHP_SELF']);
         renderSidebar($currentPage);
     ?>
-
     <!-- Main Content -->
     <main class="content">
-
         <!-- Header -->
         <div class="d-flex justify-content-between align-items-start mb-4">
             <div>
@@ -38,11 +35,9 @@
                 <i class="bi bi-upload me-2"></i> Publish Material
             </button>
         </div>
-
         <!-- Search & Filters Card -->
-        <div class="card shadow-sm border-0 mb-4">
+        <div class="card shadow-sm border-0 mb-4" id="searchFilterCard">
             <div class="card-body d-flex flex-wrap gap-3 align-items-end">
-
                 <!-- Search Input with Button -->
                 <div class="flex-grow-1 d-flex align-items-center">
                     <input type="text" id="searchMaterial" class="form-control me-2" placeholder="Search by title or type">
@@ -50,41 +45,42 @@
                         Search
                     </button>
                 </div>
-
                 <!-- Filter Tabs -->
                 <div class="flex-grow-1">
-                    <ul class="nav filter-tabs d-flex flex-row flex-wrap gap-2 justify-content-center">
+                    <ul class="nav filter-tabs d-flex flex-row flex-wrap gap-2 justify-content-center" id="filterTabs">
                         <li class="nav-item">
-                            <a class="nav-link active" href="#" data-filter="all">All (12)</a>
+                            <a class="nav-link active" href="#" data-filter="all">All (<span id="count-all">0</span>)</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#" data-filter="videos">Videos (5)</a>
+                            <a class="nav-link" href="#" data-filter="video">Videos (<span id="count-video">0</span>)</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#" data-filter="images">Images (3)</a>
+                            <a class="nav-link" href="#" data-filter="image">Images (<span id="count-image">0</span>)</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#" data-filter="pdfs">PDFs (4)</a>
+                            <a class="nav-link" href="#" data-filter="pdf">PDFs (<span id="count-pdf">0</span>)</a>
                         </li>
                     </ul>
                 </div>
-
                 <!-- Mobile/Desktop Burger Button -->
                 <div class="d-flex align-items-end">
                     <button class="btn btn-outline-secondary">
                         <i class="bi bi-list"></i>
                     </button>
                 </div>
-
             </div>
         </div>
-
         <!-- Recently Added Section -->
         <div class="mb-4">
             <h5 class="fw-bold mb-3">Recently Added</h5>
-            <div class="row">
-
-                <?php include 'components/material-cards.php'; ?>
+            <div class="row" id="materialsContainer">
+                <!-- Loading state -->
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="text-muted mt-3">Loading materials...</p>
+                </div>
             </div>
         </div>
     </main>
@@ -107,7 +103,6 @@
                             </label>
                             <input type="text" class="form-control" id="materialTitle" name="title" placeholder="Enter material title" required>
                         </div>
-
                         <div class="mb-3">
                             <label for="materialType" class="form-label fw-semibold">
                                 Material Type <span class="text-danger">*</span>
@@ -120,12 +115,10 @@
                                 <option value="other">Other</option>
                             </select>
                         </div>
-
                         <div class="mb-3">
                             <label for="materialDescription" class="form-label fw-semibold">Description</label>
                             <textarea class="form-control" id="materialDescription" name="description" rows="3" placeholder="Enter material description"></textarea>
                         </div>
-
                         <div class="mb-3">
                             <label for="materialFile" class="form-label fw-semibold">
                                 Upload File <span class="text-danger">*</span>
@@ -135,20 +128,17 @@
                                 Supported formats: MP4, MOV (videos), JPG, PNG (images), PDF (documents)
                             </div>
                         </div>
-
                         <div class="mb-3">
                             <label for="materialThumbnail" class="form-label fw-semibold">
                                 Thumbnail (Optional)
                             </label>
                             <input type="file" class="form-control" id="materialThumbnail" name="thumbnail" accept="image/*">
                         </div>
-
                         <div class="mb-3">
                             <label for="materialTags" class="form-label fw-semibold">Tags</label>
                             <input type="text" class="form-control" id="materialTags" name="tags" placeholder="Enter tags separated by commas">
                             <div class="form-text">e.g., beginner, basic signs, lesson 1</div>
                         </div>
-
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="makePublic" name="is_public" checked>
                             <label class="form-check-label" for="makePublic">
@@ -188,7 +178,6 @@
                             </label>
                             <input type="text" class="form-control" id="editMaterialTitle" name="title" required>
                         </div>
-
                         <div class="mb-3">
                             <label for="editMaterialType" class="form-label fw-semibold">
                                 Material Type <span class="text-danger">*</span>
@@ -201,16 +190,14 @@
                                 <option value="other">Other</option>
                             </select>
                         </div>
-
                         <div class="mb-3">
                             <label for="editMaterialDescription" class="form-label fw-semibold">Description</label>
                             <textarea class="form-control" id="editMaterialDescription" name="description" rows="3"></textarea>
                         </div>
-
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Current Material Preview</label>
                             <div class="border rounded" style="background: #f9fafb; padding: 1rem;">
-                                <div id="materialPreview" class="material-preview">
+                                <div id="materialPreview" class="material-preview d-flex justify-content-center align-items-center" style="min-height: 150px;">
                                     <i class="bi bi-file-earmark text-secondary" style="font-size: 3rem;"></i>
                                 </div>
                                 <div class="mt-2 text-center">
@@ -221,7 +208,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="mb-3">
                             <label for="editMaterialFile" class="form-label fw-semibold">
                                 Replace File (Optional)
@@ -229,19 +215,16 @@
                             <input type="file" class="form-control" id="editMaterialFile" name="file">
                             <div class="form-text">Leave empty to keep current file</div>
                         </div>
-
                         <div class="mb-3">
                             <label for="editMaterialThumbnail" class="form-label fw-semibold">
                                 Update Thumbnail (Optional)
                             </label>
                             <input type="file" class="form-control" id="editMaterialThumbnail" name="thumbnail" accept="image/*">
                         </div>
-
                         <div class="mb-3">
                             <label for="editMaterialTags" class="form-label fw-semibold">Tags</label>
                             <input type="text" class="form-control" id="editMaterialTags" name="tags" placeholder="Enter tags separated by commas">
                         </div>
-
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="editMakePublic" name="is_public">
                             <label class="form-check-label" for="editMakePublic">
@@ -264,308 +247,358 @@
     </div>
 
     <script>
+        const BASE_URL = "http://127.0.0.1:8000";
+        
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             sidebar.classList.toggle('hide');
         }
 
-        // Publish Material Function
-    async function publishMaterial() {
-    const form = document.getElementById('publishMaterialForm');
-
-    if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-    }
-
-    const formData = new FormData(form);
-    formData.append("user_id", localStorage.getItem("user_id"));
-
-    try {
-        const response = await fetch("http://127.0.0.1:8000/materials/", {
-            method: "POST",
-            body: formData
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            alert("✅ Material published successfully!");
-            const modal = bootstrap.Modal.getInstance(document.getElementById('publishModal'));
-            modal.hide();
-            form.reset();
-            location.reload();
-        } else {
-            alert("⚠️ Error: " + (data.detail || "Failed to publish material"));
-        }
-    } catch (error) {
-        console.error("Error:", error);
-        alert("Error publishing material. Please try again.");
-    }
-}
-
-
-//Fetch materials
-const BASE_URL = "http://127.0.0.1:8000"; // Your backend URL
-
-// Fetch all materials
-async function fetchMaterials() {
-    const userId = localStorage.getItem("user_id");
-    const materialsContainer = document.querySelector(".row");
-
-    try {
-        const response = await fetch(`${BASE_URL}/materials/${userId}/materials`);
-        const materials = await response.json();
-
-        // Clear previous cards
-        materialsContainer.innerHTML = "";
-
-        if (!materials || materials.length === 0) {
-            materialsContainer.innerHTML = `
-                <div class="text-center text-muted py-5">
-                    <i class="bi bi-folder2-open fs-1 d-block mb-3"></i>
-                    <p>No materials uploaded yet.</p>
-                </div>
-            `;
-            return;
-        }
-
-        materials.forEach(material => {
-            const filePath = material.file_path.startsWith("/") ? material.file_path : "/" + material.file_path;
-            const fileUrl = `${BASE_URL}${filePath}`;
-
-            let previewHTML = "";
-
-            switch (material.file_type) {
-                case "image":
-                    previewHTML = `<img src="${fileUrl}" class="card-img-top" alt="${material.title}" style="height:200px;object-fit:cover;border-top-left-radius:.5rem;border-top-right-radius:.5rem;">`;
-                    break;
-                case "video":
-                    previewHTML = `<video src="${fileUrl}" class="card-img-top" controls style="height:200px;object-fit:cover;border-top-left-radius:.5rem;border-top-right-radius:.5rem;"></video>`;
-                    break;
-                case "pdf":
-                    previewHTML = `<div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
-                                        <i class="bi bi-file-earmark-pdf text-danger fs-1"></i>
-                                   </div>`;
-                    break;
-                default:
-                    previewHTML = `<div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
-                                        <i class="bi bi-file-earmark text-secondary fs-1"></i>
-                                   </div>`;
+        // ✅ Publish Material Function
+        async function publishMaterial() {
+            const form = document.getElementById('publishMaterialForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
             }
 
-            const safeMaterial = JSON.stringify(material).replace(/"/g, "&quot;");
+            const formData = new FormData(form);
+            formData.append("user_id", localStorage.getItem("user_id"));
+            
+            // ✅ Explicitly add is_public value from checkbox
+            const isPublicCheckbox = document.getElementById('makePublic');
+            formData.set("is_public", isPublicCheckbox.checked);
 
-            const card = document.createElement("div");
-            card.className = "col-md-3 mb-4";
-            card.innerHTML = `
-                <div class="card shadow-sm border-0 h-100">
-                    ${previewHTML}
-                    <div class="card-body">
-                        <h6 class="fw-bold">${material.title}</h6>
-                        <p class="text-muted small mb-1">${material.description || "No description"}</p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <button class="btn btn-sm btn-outline-primary" 
-                                    onclick="openEditModal(${material.id}, JSON.parse(this.dataset.material))"
-                                    data-material="${safeMaterial}">
-                                <i class="bi bi-pencil"></i>
-                            </button>
-                            <small class="text-muted">${material.file_type.toUpperCase()}</small>
+            try {
+                const response = await fetch(`${BASE_URL}/materials/`, {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert("✅ Material published successfully!");
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('publishModal'));
+                    modal.hide();
+                    form.reset();
+                    fetchMaterials();
+                } else {
+                    alert("⚠️ Error: " + (data.detail || "Failed to publish material"));
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Error publishing material. Please try again.");
+            }
+        }
+
+        // ✅ Fetch all materials with improved empty state
+        async function fetchMaterials() {
+            const userId = localStorage.getItem("user_id");
+            const materialsContainer = document.getElementById("materialsContainer");
+
+            // Show loading state
+            materialsContainer.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="text-muted mt-3">Loading materials...</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`${BASE_URL}/materials/${userId}/materials`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const materials = await response.json();
+
+                // Clear container
+                materialsContainer.innerHTML = "";
+
+                // Check if no materials
+                if (!materials || materials.length === 0) {
+                    materialsContainer.innerHTML = `
+                        <div class="col-12">
+                            <div class="card shadow-sm border-0 text-center py-5">
+                                <div class="card-body">
+                                    <i class="bi bi-folder2-open text-muted" style="font-size: 4rem;"></i>
+                                    <h5 class="mt-4 mb-3 fw-bold">No Materials Yet</h5>
+                                    <p class="text-muted mb-4">
+                                        You haven't uploaded any learning materials yet.<br>
+                                        Start by publishing your first material to share with students.
+                                    </p>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#publishModal">
+                                        <i class="bi bi-upload me-2"></i>Publish Your First Material
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.getElementById('searchFilterCard').style.display = 'none';
+                    updateCounts({ video: 0, image: 0, pdf: 0, all: 0 });
+                    return;
+                }
+
+                document.getElementById('searchFilterCard').style.display = 'block';
+
+                const counts = materials.reduce((acc, material) => {
+                    acc[material.file_type] = (acc[material.file_type] || 0) + 1;
+                    acc.all++;
+                    return acc;
+                }, { video: 0, image: 0, pdf: 0, all: 0 });
+
+                updateCounts(counts);
+
+                materials.forEach(material => {
+                    const filePath = material.file_path.startsWith("/") ? material.file_path : "/" + material.file_path;
+                    const fileUrl = `${BASE_URL}${filePath}`;
+
+                    let previewHTML = "";
+                    switch (material.file_type) {
+                        case "image":
+                            previewHTML = `<img src="${fileUrl}" class="card-img-top" alt="${material.title}" style="height:200px;object-fit:cover;border-top-left-radius:.5rem;border-top-right-radius:.5rem;">`;
+                            break;
+                        case "video":
+                            previewHTML = `<video src="${fileUrl}" class="card-img-top" controls style="height:200px;object-fit:cover;border-top-left-radius:.5rem;border-top-right-radius:.5rem;"></video>`;
+                            break;
+                        case "pdf":
+                            previewHTML = `<div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
+                                                <i class="bi bi-file-earmark-pdf text-danger fs-1"></i>
+                                           </div>`;
+                            break;
+                        default:
+                            previewHTML = `<div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
+                                                <i class="bi bi-file-earmark text-secondary fs-1"></i>
+                                           </div>`;
+                    }
+
+                    const card = document.createElement("div");
+                    card.className = "col-md-3 mb-4";
+                    card.innerHTML = `
+                        <div class="card shadow-sm border-0 h-100">
+                            ${previewHTML}
+                            <div class="card-body">
+                                <h6 class="fw-bold">${escapeHtml(material.title)}</h6>
+                                <p class="text-muted small mb-1">${escapeHtml(material.description || "No description")}</p>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <small class="text-muted">${material.file_type.toUpperCase()}</small>
+                                    <span class="badge ${material.is_public ? 'bg-success' : 'bg-secondary'}">
+                                        ${material.is_public ? 'Public' : 'Private'}
+                                    </span>
+                                </div>
+                                <button class="btn btn-sm btn-outline-primary w-100" 
+                                        onclick='openEditModal(${material.id}, ${JSON.stringify(material).replace(/'/g, "&#39;")})'>
+                                    <i class="bi bi-pencil"></i> Edit
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    materialsContainer.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Error fetching materials:", error);
+                materialsContainer.innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-danger d-flex align-items-center" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-3 fs-4"></i>
+                            <div>
+                                <strong>Error Loading Materials</strong>
+                                <p class="mb-0">Could not connect to the server. Please check if the backend is running.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `;
-            materialsContainer.appendChild(card);
-        });
-
-    } catch (error) {
-        console.error("Error fetching materials:", error);
-        alert("Error fetching materials. Check backend server.");
-    }
-}
-
-
-// ✅ Update Material Function (Updated for new FastAPI route)
-async function updateMaterial() {
-    const form = document.getElementById('editMaterialForm');
-
-    if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-    }
-
-    const materialId = document.getElementById('editMaterialId').value;
-    const formData = new FormData(form);
-    formData.append("uploaded_by", localStorage.getItem("user_id")); // attach current user ID
-
-     // Only append the file if a new one is selected
-    const fileInput = document.getElementById('editMaterialFile'); // your file input ID
-    if (fileInput && fileInput.files.length > 0) {
-        formData.append("file", fileInput.files[0]);
-    }
-
-    const token = localStorage.getItem("token");
-    if (!token) {
-        console.warn("No token found, user not logged in");
-        document.getElementById("sidebar-name").textContent = "Guest";
-        document.getElementById("sidebar-role").textContent = "User";
-        document.getElementById("sidebar-avatar").textContent = "--";
-        return;
-    }
-
-    try {
-        const response = await fetch(`http://127.0.0.1:8000/materials/${materialId}`, {
-            method: "PUT",
-            headers: {
-                "Authorization": "Bearer " + token
-            },
-            body: formData
-        });
-
-        // Check if response is JSON
-        const data = await response.json().catch(() => ({}));
-
-        if (response.ok) {
-            alert("✅ Material updated successfully!");
-            const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
-            modal.hide();
-            form.reset();
-            fetchMaterials(); // refresh material list
-        } else if (response.status === 401) {
-            alert("⚠️ Unauthorized: Your session may have expired. Please log in again.");
-        } else {
-            alert("⚠️ Error: " + (data.detail || "Failed to update material"));
-        }
-    } catch (error) {
-        console.error("Error:", error);
-        alert("Error updating material. Please try again.");
-    }
-}
-
-
-
-     // ✅ Delete Material Function (Updated for FastAPI)
-async function deleteMaterial() {
-    if (!confirm("Are you sure you want to delete this material? This action cannot be undone.")) {
-        return;
-    }
-
-    const materialId = document.getElementById("editMaterialId").value;
-    const userId = localStorage.getItem("user_id");
-
-    try {
-        const response = await fetch(`http://127.0.0.1:8000/materials/${materialId}?user_id=${userId}`, {
-            method: "DELETE",
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            alert("🗑️ Material deleted successfully!");
-            const modal = bootstrap.Modal.getInstance(document.getElementById("editModal"));
-            modal.hide();
-
-            // Refresh the material list dynamically
-            fetchMaterials();
-        } else {
-            alert("⚠️ Error: " + (data.detail || "Failed to delete material"));
-        }
-    } catch (error) {
-        console.error("Error deleting material:", error);
-        alert("Error deleting material. Please try again.");
-    }
-}
-
-
-    // Open Edit Modal with Material Data
- function openEditModal(materialId, materialData) {
-    
-     document.getElementById('editMaterialId').value = materialId;
-    document.getElementById('editCurrentFilePath').value = materialData.file_path || '';
-    document.getElementById('editMaterialTitle').value = materialData.title || '';
-    document.getElementById('editMaterialType').value = materialData.file_type || '';
-    document.getElementById('editMaterialDescription').value = materialData.description || '';
-    document.getElementById('editMaterialTags').value = materialData.tags || '';
-    document.getElementById('editMakePublic').checked = materialData.is_public || false;
-    document.getElementById('currentFileName').textContent = materialData.file_name || materialData.title || '';
-
-    const previewContainer = document.getElementById('materialPreview');
-    previewContainer.innerHTML = "";
-
-    const filePath = (materialData.thumbnail || materialData.file_path).startsWith("/") ? (materialData.thumbnail || materialData.file_path) : "/" + (materialData.thumbnail || materialData.file_path);
-    const fileUrl = `${BASE_URL}${filePath}`;
-
-    switch (materialData.file_type) {
-        case "image":
-            const img = document.createElement("img");
-            img.src = fileUrl;
-            img.style.width = "100%";
-            img.style.height = "100%";
-            img.style.objectFit = "contain";
-            previewContainer.appendChild(img);
-            break;
-        case "video":
-            const video = document.createElement("video");
-            video.src = `${BASE_URL}${materialData.file_path.startsWith("/") ? materialData.file_path : "/" + materialData.file_path}`;
-            video.controls = true;
-            video.style.width = "100%";
-            video.style.height = "100%";
-            video.style.objectFit = "contain";
-            previewContainer.appendChild(video);
-            break;
-        case "pdf":
-            const pdfIcon = document.createElement("i");
-            pdfIcon.className = "bi bi-file-earmark-pdf text-danger";
-            pdfIcon.style.fontSize = "4rem";
-            previewContainer.appendChild(pdfIcon);
-            break;
-        default:
-            const fileIcon = document.createElement("i");
-            fileIcon.className = "bi bi-file-earmark text-secondary";
-            fileIcon.style.fontSize = "4rem";
-            previewContainer.appendChild(fileIcon);
-    }
-
-    const modal = new bootstrap.Modal(document.getElementById('editModal'));
-    modal.show();
-}
-
-        // ✅ Automatically load materials when page loads
-document.addEventListener("DOMContentLoaded", () => {
-    fetchMaterials();
-});
-
-//fetch user
-async function fetchUser() {
-    const API_BASE_URL = "http://127.0.0.1:8000";
-
-    try {
-        const res = await fetch(`${API_BASE_URL}/auth/me`, {
-            headers: {
-                "Authorization": "Bearer " + localStorage.getItem("token")
+                `;
             }
+        }
+
+        function updateCounts(counts) {
+            document.getElementById('count-all').textContent = counts.all || 0;
+            document.getElementById('count-video').textContent = counts.video || 0;
+            document.getElementById('count-image').textContent = counts.image || 0;
+            document.getElementById('count-pdf').textContent = counts.pdf || 0;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        async function updateMaterial() {
+            const form = document.getElementById('editMaterialForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const materialId = document.getElementById('editMaterialId').value;
+            const formData = new FormData();
+            
+            formData.append("title", document.getElementById('editMaterialTitle').value);
+            formData.append("description", document.getElementById('editMaterialDescription').value || "");
+            formData.append("file_type", document.getElementById('editMaterialType').value);
+            formData.append("is_public", document.getElementById('editMakePublic').checked);
+            formData.append("uploaded_by", localStorage.getItem("user_id"));
+            formData.append("current_file_path", document.getElementById('editCurrentFilePath').value);
+
+            const fileInput = document.getElementById('editMaterialFile');
+            if (fileInput && fileInput.files.length > 0) {
+                formData.append("file", fileInput.files[0]);
+            }
+
+            try {
+                const response = await fetch(`${BASE_URL}/materials/${materialId}`, {
+                    method: "PUT",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert("✅ Material updated successfully!");
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+                    modal.hide();
+                    form.reset();
+                    fetchMaterials();
+                } else {
+                    alert("⚠️ Error: " + (data.detail || "Failed to update material"));
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Error updating material. Please try again.");
+            }
+        }
+
+        async function deleteMaterial() {
+            if (!confirm("Are you sure you want to delete this material? This action cannot be undone.")) {
+                return;
+            }
+
+            const materialId = document.getElementById("editMaterialId").value;
+            const userId = localStorage.getItem("user_id");
+
+            try {
+                const response = await fetch(`${BASE_URL}/materials/${materialId}?user_id=${userId}`, {
+                    method: "DELETE",
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert("🗑️ Material deleted successfully!");
+                    const modal = bootstrap.Modal.getInstance(document.getElementById("editModal"));
+                    modal.hide();
+                    fetchMaterials();
+                } else {
+                    alert("⚠️ Error: " + (data.detail || "Failed to delete material"));
+                }
+            } catch (error) {
+                console.error("Error deleting material:", error);
+                alert("Error deleting material. Please try again.");
+            }
+        }
+
+        function openEditModal(materialId, materialData) {
+            document.getElementById('editMaterialId').value = materialId;
+            document.getElementById('editCurrentFilePath').value = materialData.file_path || '';
+            document.getElementById('editMaterialTitle').value = materialData.title || '';
+            document.getElementById('editMaterialType').value = materialData.file_type || '';
+            document.getElementById('editMaterialDescription').value = materialData.description || '';
+            document.getElementById('editMaterialTags').value = materialData.tags || '';
+            document.getElementById('editMakePublic').checked = materialData.is_public !== false;
+
+            const fileName = materialData.file_path ? materialData.file_path.split('/').pop() : materialData.title || 'Unknown file';
+            document.getElementById('currentFileName').textContent = fileName;
+
+            const previewContainer = document.getElementById('materialPreview');
+            previewContainer.innerHTML = "";
+
+            const filePath = materialData.file_path.startsWith("/") ? materialData.file_path : "/" + materialData.file_path;
+            const fileUrl = `${BASE_URL}${filePath}`;
+
+            switch (materialData.file_type) {
+                case "image":
+                    const img = document.createElement("img");
+                    img.src = fileUrl;
+                    img.style.width = "100%";
+                    img.style.height = "auto";
+                    img.style.maxHeight = "200px";
+                    img.style.objectFit = "contain";
+                    img.alt = materialData.title;
+                    previewContainer.appendChild(img);
+                    break;
+
+                case "video":
+                    const video = document.createElement("video");
+                    video.src = fileUrl;
+                    video.controls = true;
+                    video.style.width = "100%";
+                    video.style.height = "auto";
+                    video.style.maxHeight = "200px";
+                    video.style.objectFit = "contain";
+                    previewContainer.appendChild(video);
+                    break;
+
+                case "pdf":
+                    const pdfIcon = document.createElement("i");
+                    pdfIcon.className = "bi bi-file-earmark-pdf text-danger";
+                    pdfIcon.style.fontSize = "4rem";
+                    previewContainer.appendChild(pdfIcon);
+                    break;
+
+                default:
+                    const fileIcon = document.createElement("i");
+                    fileIcon.className = "bi bi-file-earmark text-secondary";
+                    fileIcon.style.fontSize = "4rem";
+                    previewContainer.appendChild(fileIcon);
+            }
+
+            const modal = new bootstrap.Modal(document.getElementById('editModal'));
+            modal.show();
+        }
+
+        async function fetchUser() {
+            try {
+                const res = await fetch(`${BASE_URL}/auth/me`, {
+                    headers: {
+                        "Authorization": "Bearer " + localStorage.getItem("token")
+                    }
+                });
+
+                if (!res.ok) throw new Error("Failed to fetch user");
+
+                const user = await res.json();
+
+                if (document.getElementById("sidebar-name")) {
+                    document.getElementById("sidebar-name").textContent = user.username;
+                    document.getElementById("sidebar-role").textContent = user.is_professional ? "Professional Teacher" : "User";
+                    document.getElementById("sidebar-avatar").textContent = user.username.slice(0, 2).toUpperCase();
+                }
+            } catch (err) {
+                console.error("Error fetching user:", err);
+                if (document.getElementById("sidebar-name")) {
+                    document.getElementById("sidebar-name").textContent = "Guest";
+                    document.getElementById("sidebar-role").textContent = "User";
+                    document.getElementById("sidebar-avatar").textContent = "--";
+                }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchMaterials();
+            fetchUser();
         });
-
-        if (!res.ok) throw new Error("Failed to fetch user");
-
-        const user = await res.json();
-
-        document.getElementById("sidebar-name").textContent = user.username;
-        document.getElementById("sidebar-role").textContent = user.is_professional ? "Professional Teacher" : "User";
-        document.getElementById("sidebar-avatar").textContent = user.username.slice(0, 2).toUpperCase();
-
-    } catch (err) {
-        console.error("Error fetching user:", err);
-        document.getElementById("sidebar-name").textContent = "Guest";
-        document.getElementById("sidebar-role").textContent = "User";
-        document.getElementById("sidebar-avatar").textContent = "--";
-    }
-}
-
-// Call it once the page loads
-document.addEventListener("DOMContentLoaded", fetchUser);
-
     </script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+       <script src="../../db_connector/sidebar.js"></script>
+     <script src="../../db_connector/profile.js"></script>
 </body>
 </html>

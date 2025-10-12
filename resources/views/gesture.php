@@ -17,7 +17,7 @@
 
                 <!-- Back link -->
                 <div>
-                    <a href="learning-hub.php" class="text-decoration-none text-primary fw-semibold">
+                    <a href="student-dashboard.php" class="text-decoration-none text-primary fw-semibold">
                         <i class="bi bi-arrow-left"></i> Back to Learning Hub
                     </a>
                 </div>

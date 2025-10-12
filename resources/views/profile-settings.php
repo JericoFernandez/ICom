@@ -16,97 +16,110 @@
             <span class="fw-bold">Profile Settings</span>
         </div>
     </nav>
-
+    
     <?php
         include 'components/sidebar.php';
         $currentPage = basename($_SERVER['PHP_SELF']);
         renderSidebar($currentPage);
     ?>
-
-        <!-- Main Content -->
-        <main class="content">
-            <h3 class="fw-bold mb-2">Personal Information</h3>
-            <p class="text-muted mb-4">Update your basic profile information and role settings</p>
-
-            <!-- Profile Settings Form -->
-            <form action="update_profile.php" method="POST" enctype="multipart/form-data" class="mb-5">
-
-                <!-- Profile Header -->
-                <div class="d-flex align-items-center justify-content-between mb-4">
-                    <div class="d-flex align-items-center">
-
-                        <!-- Avatar Preview -->
-                        <div id="avatarPreview" class="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center me-3"
-                            style="width:60px;height:60px;">
-                            JS
-                        </div>
-                        <div>
-                            <h5 class="mb-0">Jacky Sangrones</h5>
-                            <small class="text-muted">jacky@icom.com</small>
-                        </div>
+    
+    <!-- Main Content -->
+    <main class="content">
+        <h3 class="fw-bold mb-2">Personal Information</h3>
+        <p class="text-muted mb-4">Update your basic profile information and role settings</p>
+        
+        <!-- Loading State -->
+        <div id="loadingState" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted mt-3">Loading profile...</p>
+        </div>
+        
+        <!-- Profile Settings Form -->
+        <form id="profileForm" style="display: none;">
+            <!-- Profile Header -->
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div class="d-flex align-items-center">
+                    <!-- Avatar Preview -->
+                    <div id="avatarPreview" class="rounded-circle bg-secondary text-white d-flex justify-content-center align-items-center me-3 fw-bold"
+                        style="width:60px;height:60px;font-size:1.5rem;">
+                        JS
                     </div>
-
-                    <!-- Change Avatar -->
                     <div>
-                        <label for="avatar" class="btn btn-outline-secondary btn-sm mb-0">Change Avatar</label>
-                        <input type="file" name="avatar" id="avatar" class="d-none" accept="image/*">
+                        <h5 class="mb-0" id="displayUsername">Loading...</h5>
+                        <small class="text-muted" id="displayEmail">Loading...</small>
                     </div>
                 </div>
-
-                <!-- Full Name -->
-                <div class="card shadow-sm border-0 mb-3">
-                    <div class="card-body">
-                        <label for="full_name" class="form-label fw-semibold">Full Name</label>
-                        <input type="text" id="full_name" name="full_name" class="form-control mb-2" value="Jacky Sangrones" required>
-                        <small class="text-muted">Your display name shown to students and other instructors</small>
+                <!-- Change Avatar -->
+                <div>
+                    <label for="avatar" class="btn btn-outline-secondary btn-sm mb-0">
+                        <i class="bi bi-camera me-1"></i>Change Avatar
+                    </label>
+                    <input type="file" name="avatar" id="avatar" class="d-none" accept="image/*">
+                </div>
+            </div>
+            
+            <!-- Full Name (Editable) -->
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-body">
+                    <label for="full_name" class="form-label fw-semibold">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" class="form-control mb-2" required>
+                    <small class="text-muted">Your display name shown to students and other instructors</small>
+                </div>
+            </div>
+            
+            <!-- Email (Read-only) -->
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-body">
+                    <label for="email" class="form-label fw-semibold">Email Address</label>
+                    <div class="d-flex align-items-center mb-2">
+                        <input type="email" id="email" name="email" class="form-control me-2" readonly disabled style="background-color: #f8f9fa;">
+                        <span class="badge rounded-pill bg-success">
+                            <i class="bi bi-check-circle me-1"></i>VERIFIED
+                        </span>
                     </div>
+                    <small class="text-muted">Email address cannot be changed for security reasons</small>
                 </div>
-
-                <!-- Email -->
-                <div class="card shadow-sm border-0 mb-3">
-                    <div class="card-body">
-                        <label for="email" class="form-label fw-semibold">Email Address</label>
-                        <div class="d-flex align-items-center mb-2">
-                            <input type="email" id="email" name="email" class="form-control me-2" value="jacky@icom.com" required>
-                            <span class="badge rounded-pill bg-success">VERIFIED</span>
-                        </div>
-                        <small class="text-muted">Primary email for account notifications and communication</small>
-                    </div>
+            </div>
+            
+            <!-- Role (Read-only) -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <label for="role" class="form-label fw-semibold">Role</label>
+                    <select class="form-select mb-2" id="role" name="role" disabled style="background-color: #f8f9fa;">
+                        <option value="professional">Professional</option>
+                        <option value="student">Student</option>
+                    </select>
+                    <small class="text-muted">Your role is set by administrators and cannot be changed</small>
                 </div>
-
-                <!-- Role -->
-                <div class="card shadow-sm border-0 mb-4">
-                    <div class="card-body">
-                        <label for="role" class="form-label fw-semibold">Role</label>
-                        <select class="form-select mb-2" id="role" name="role" required>
-                            <option selected>Professional</option>
-                            <option>Student</option>
-                            <option>Admin</option>
-                        </select>
-                        <small class="text-muted">Your primary role determines available features and content</small>
-                    </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-end gap-2 mb-5">
+                <button type="button" class="btn btn-outline-secondary" onclick="resetForm()">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Reset
+                </button>
+                <button type="submit" id="saveChanges" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-1"></i>Save Changes
+                </button>
+            </div>
+            
+            <!-- Danger Zone -->
+            <div class="alert alert-danger border-0">
+                <h6 class="fw-bold">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Danger Zone
+                </h6>
+                <p class="small mb-3">These actions cannot be undone. Please proceed with caution.</p>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-danger" onclick="deleteAccount()">
+                        <i class="bi bi-trash me-1"></i>Delete Account
+                    </button>
                 </div>
-
-                <!-- Action Buttons -->
-                <div class="d-flex justify-content-end gap-2 mb-5">
-                    <button type="reset" class="btn btn-outline-secondary">Reset</button>
-                    <button type="submit" id="saveChanges"  name="save_changes" class="btn btn-primary">Save Changes</button>
-                </div>
-
-                <!-- Danger Zone -->
-                <div class="alert alert-danger border-0">
-                    <h6 class="fw-bold">Danger Zone</h6>
-                    <p class="small mb-3">These actions cannot be undone. Please proceed with caution.</p>
-                    <div class="d-flex gap-2">
-                        <button type="submit" name="delete_account" class="btn btn-danger">Delete Account</button>
-                        <button type="submit" name="clear_data" class="btn btn-outline-danger">Clear All Data</button>
-                    </div>
-                </div>
-
-            </form>
-
-        </main>
-
+            </div>
+        </form>
+    </main>
+    
     <script>
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
@@ -116,4 +129,4 @@
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../../db_connector/profile.js"></script>
 </body>
-</html> 
+</html>

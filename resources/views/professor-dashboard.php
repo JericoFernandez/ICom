@@ -32,11 +32,10 @@
                 <h3 class="fw-bold">Welcome back, Jacky</h3>
                 <p class="text-muted">Here’s your teaching impact overview and quick actions</p>
             </div>
-            <button class="btn btn-primary"><i class="bi bi-upload me-2"></i> Publish Material</button>
+            <a href="./learning-materials.php" class="btn btn-primary"><i class="bi bi-upload me-2"></i> Publish Material</a>
         </div>
 
-        <?php include 'components/stats-cards.php'; ?>
-
+       
         <?php include 'components/quick-stats.php'; ?>
 
         <?php include 'components/recent-activity.php'; ?>
@@ -50,6 +49,7 @@
         }
     </script>
     <script src="../../db_connector/sidebar.js"></script>
+     <script src="../../db_connector/profile.js"></script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

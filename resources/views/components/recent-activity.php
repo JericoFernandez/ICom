@@ -31,6 +31,7 @@
         const API_BASE_URL = 'http://127.0.0.1:8000'; // Change to your API URL
 
         // Format timestamp to relative time
+        
         function formatTimeAgo(timestamp) {
             const now = new Date();
             const past = new Date(timestamp);
@@ -73,10 +74,20 @@
 
         // Load activities from API
         function loadActivities(limit = 10) {
+            const token = localStorage.getItem("access_token");
+    if (!token) {
+        console.warn("No token found — please log in.");
+        return;
+    }
+
             const activityList = document.getElementById('activity-list');
             activityList.innerHTML = '<li class="text-center"><div class="spinner-border spinner-border-sm text-primary" role="status"><span class="visually-hidden">Loading...</span></div></li>';
 
-            fetch(`${API_BASE_URL}/users/materials/recent-activity`)
+            fetch(`${API_BASE_URL}/materials/recent-activity` , {
+                 headers: {
+                "Authorization": `Bearer ${token}`
+            }
+            })
                 .then(response => {
                     if (!response.ok) {
                         throw new Error('Network response was not ok');

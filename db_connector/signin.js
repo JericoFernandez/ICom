@@ -42,7 +42,7 @@
             //handle here the screen navigation for professional
         }else{
             document.cookie = `token=${data.access_token}; path=/`;
-            window.location.href = "resources/views/student-dashboard.html";
+            window.location.href = "resources/views/student-dashboard.php";
         }
 
         loginForm.reset();
