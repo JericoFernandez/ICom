@@ -71,7 +71,10 @@ function renderSidebar($activePage = '', $username = 'Guest', $role = 'User') {
         </div>
 
         <div>
-            <a href="logout.php" class="btn btn-outline-secondary w-100"><i class="bi bi-box-arrow-right me-2"></i> Sign Out</a>
+            <a href="#" class="btn btn-outline-secondary w-100" onclick="logout()">
+    <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+</a>
+
         </div>
     </aside>';
 }

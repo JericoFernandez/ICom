@@ -1,6 +1,15 @@
 const BASE_URL = "http://127.0.0.1:8000";
 let currentUser = null;
 
+function logout() {
+    // Remove access token from localStorage
+    localStorage.removeItem("access_token");
+
+    // Redirect to auth.php
+    window.location.href = "../../auth.php"; // make sure path is correct
+}
+
+
 // ✅ Wait for DOM to be fully loaded
 window.addEventListener('DOMContentLoaded', async () => {
     console.log("DOM fully loaded");
@@ -72,7 +81,12 @@ function populateForm(user) {
     const avatarDiv = document.getElementById('avatarPreview');
     if (avatarDiv) {
         if (user.profile_image) {
-            avatarDiv.style.backgroundImage = `url(${BASE_URL}${user.profile_image})`;
+
+            const imageUrl = user.profile_image.startsWith('http')
+             ? user.profile_image : 
+             `${BASE_URL}${user.profile_image}`;
+
+            avatarDiv.style.backgroundImage = `url(${imageUrl})`;
             avatarDiv.style.backgroundSize = "cover";
             avatarDiv.style.backgroundPosition = "center";
             avatarDiv.textContent = ""; // Clear initials
@@ -318,10 +332,29 @@ async function fetchUser() {
         const sidebarName = document.getElementById("sidebar-name");
         const sidebarRole = document.getElementById("sidebar-role");
         const sidebarAvatar = document.getElementById("sidebar-avatar");
-        
+
         if (sidebarName) sidebarName.textContent = user.username;
         if (sidebarRole) sidebarRole.textContent = user.is_professional ? "Professional Teacher" : "User";
-        if (sidebarAvatar) sidebarAvatar.textContent = user.username.slice(0, 2).toUpperCase();
+
+        if (sidebarAvatar) {
+            sidebarAvatar.textContent = ""; // Remove initials always
+
+            if (user.profile_image) {
+                // ✅ If a profile image exists (full URL or relative path)
+                const imageUrl = user.profile_image.startsWith("http")
+                    ? user.profile_image
+                    : `${BASE_URL}${user.profile_image}`;
+                
+                sidebarAvatar.style.backgroundImage = `url('${imageUrl}')`;
+                sidebarAvatar.style.backgroundSize = "cover";
+                sidebarAvatar.style.backgroundPosition = "center";
+                sidebarAvatar.style.backgroundColor = "transparent";
+            } else {
+                // 🚫 No profile image → remove text & show plain background
+                sidebarAvatar.style.backgroundImage = "none";
+                sidebarAvatar.style.backgroundColor = "#ccc"; // Light gray background
+            }
+        }
 
     } catch (err) {
         console.error("Error fetching user:", err);

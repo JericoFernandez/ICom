@@ -128,17 +128,8 @@
                                 Supported formats: MP4, MOV (videos), JPG, PNG (images), PDF (documents)
                             </div>
                         </div>
-                        <div class="mb-3">
-                            <label for="materialThumbnail" class="form-label fw-semibold">
-                                Thumbnail (Optional)
-                            </label>
-                            <input type="file" class="form-control" id="materialThumbnail" name="thumbnail" accept="image/*">
-                        </div>
-                        <div class="mb-3">
-                            <label for="materialTags" class="form-label fw-semibold">Tags</label>
-                            <input type="text" class="form-control" id="materialTags" name="tags" placeholder="Enter tags separated by commas">
-                            <div class="form-text">e.g., beginner, basic signs, lesson 1</div>
-                        </div>
+            
+                
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="makePublic" name="is_public" checked>
                             <label class="form-check-label" for="makePublic">
@@ -215,13 +206,8 @@
                             <input type="file" class="form-control" id="editMaterialFile" name="file">
                             <div class="form-text">Leave empty to keep current file</div>
                         </div>
-                        <div class="mb-3">
-                            <label for="editMaterialThumbnail" class="form-label fw-semibold">
-                                Update Thumbnail (Optional)
-                            </label>
-                            <input type="file" class="form-control" id="editMaterialThumbnail" name="thumbnail" accept="image/*">
-                        </div>
-                        <div class="mb-3">
+                     
+                        <div class="mb-3" style="display:none;">
                             <label for="editMaterialTags" class="form-label fw-semibold">Tags</label>
                             <input type="text" class="form-control" id="editMaterialTags" name="tags" placeholder="Enter tags separated by commas">
                         </div>
@@ -295,6 +281,8 @@
         alert("⚠️ Please select a correct file for the selected type!");
         return; // stop publishing
     }
+
+    //If file is valid proceed to uploading
 
             const formData = new FormData(form);
             formData.append("user_id", localStorage.getItem("user_id"));
@@ -597,39 +585,69 @@
             const modal = new bootstrap.Modal(document.getElementById('editModal'));
             modal.show();
         }
+// ✅ Fetch user for sidebar (if needed)
+async function fetchUser() {
+    const access_token = localStorage.getItem("access_token");
+    if (!access_token) return;
+    
+    try {
+        const res = await fetch(`${BASE_URL}/auth/me`, {
+            headers: {
+                "Authorization": `Bearer ${access_token}`
+            }
+        });
 
-        async function fetchUser() {
-            try {
-                const res = await fetch(`${BASE_URL}/auth/me`, {
-                    headers: {
-                        "Authorization": "Bearer " + localStorage.getItem("token")
-                    }
-                });
+        if (!res.ok) throw new Error("Failed to fetch user");
 
-                if (!res.ok) throw new Error("Failed to fetch user");
+        const user = await res.json();
 
-                const user = await res.json();
+        const sidebarName = document.getElementById("sidebar-name");
+        const sidebarRole = document.getElementById("sidebar-role");
+        const sidebarAvatar = document.getElementById("sidebar-avatar");
 
-                if (document.getElementById("sidebar-name")) {
-                    document.getElementById("sidebar-name").textContent = user.username;
-                    document.getElementById("sidebar-role").textContent = user.is_professional ? "Professional Teacher" : "User";
-                    document.getElementById("sidebar-avatar").textContent = user.username.slice(0, 2).toUpperCase();
-                }
-            } catch (err) {
-                console.error("Error fetching user:", err);
-                if (document.getElementById("sidebar-name")) {
-                    document.getElementById("sidebar-name").textContent = "Guest";
-                    document.getElementById("sidebar-role").textContent = "User";
-                    document.getElementById("sidebar-avatar").textContent = "--";
-                }
+        if (sidebarName) sidebarName.textContent = user.username;
+        if (sidebarRole) sidebarRole.textContent = user.is_professional ? "Professional Teacher" : "User";
+
+        if (sidebarAvatar) {
+            sidebarAvatar.textContent = ""; // Remove initials always
+
+            if (user.profile_image) {
+                // ✅ If a profile image exists (full URL or relative path)
+                const imageUrl = user.profile_image.startsWith("http")
+                    ? user.profile_image
+                    : `${BASE_URL}${user.profile_image}`;
+                
+                sidebarAvatar.style.backgroundImage = `url('${imageUrl}')`;
+                sidebarAvatar.style.backgroundSize = "cover";
+                sidebarAvatar.style.backgroundPosition = "center";
+                sidebarAvatar.style.backgroundColor = "transparent";
+            } else {
+                // 🚫 No profile image → remove text & show plain background
+                sidebarAvatar.style.backgroundImage = "none";
+                sidebarAvatar.style.backgroundColor = "#ccc"; // Light gray background
             }
         }
+
+    } catch (err) {
+        console.error("Error fetching user:", err);
+    }
+}
+
 
         // Initialize on page load
         document.addEventListener("DOMContentLoaded", () => {
             fetchMaterials();
             fetchUser();
         });
+
+        function logout() {
+    // Remove access token from localStorage
+    localStorage.removeItem("access_token");
+
+    // Redirect to auth.php
+    window.location.href = "../../auth.php"; // make sure path is correct
+}
+
     </script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
        <script src="../../db_connector/sidebar.js"></script>
