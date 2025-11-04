@@ -5,24 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../css/student-dashboard.css">
+    <link rel="stylesheet" href="../css/student-dashboard.scss">
     <title>Student Dashboard</title>
 </head>
 <body>
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
-        <div class="container-fluid px-3">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarMenu">
-                <a href="gesture.php" class="btn btn-primary rounded-pill">
-                    <i class="bi bi-hand-index-thumb"></i> Gesture Practice
-                </a>
-            </div>
+        <div class="container-fluid">
+            <button class="btn" onclick="toggleSidebar()"><i class="bi bi-list fs-3"></i></button>
+            <a href="gesture.php" class="btn btn-primary rounded-pill">
+                <i class="bi bi-hand-index-thumb"></i> Gesture Practice
+            </a>
         </div>
     </nav>
-    <div class="container my-5">
+
+    <?php
+        include 'components/sidebar.php';
+        $currentPage = basename($_SERVER['PHP_SELF']);
+        renderSidebar($currentPage);
+    ?>
+
+    <div class="content">
         <!-- Header -->
         <div class="text-center mb-5">
             <h2 class="fw-bold">Student Dashboard</h2>
@@ -165,7 +168,13 @@
             </div>
         </div>
     </div>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hide');
+        }
+    </script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="../../db_connector/student.js"></script>
+    <script src="../../db_connector/student.js"></script>
 </body>
 </html>
