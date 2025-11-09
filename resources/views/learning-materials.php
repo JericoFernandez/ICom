@@ -433,7 +433,7 @@
                             <i class="bi bi-exclamation-triangle-fill me-3 fs-4"></i>
                             <div>
                                 <strong>No Materials is added</strong>
-                                <p class="mb-0">No items is added</p>
+                                <p class="mb-0">Please add a item</p>
                             </div>
                         </div>
                     </div>
