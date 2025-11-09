@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../css/profile-settings.css">
     <title>Profile Settings</title>
 </head>
+
 <body>
     <!-- Top Navbar for Mobile -->
     <nav class="navbar navbar-light bg-white border-bottom d-lg-none">

@@ -29,7 +29,7 @@
         <!-- Header -->
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h3 class="fw-bold">Welcome back, Jacky</h3>
+                <h3 class="fw-bold">Welcome back, <span id="welcomeName">...</span></h3>
                 <p class="text-muted">Here’s your teaching impact overview and quick actions</p>
             </div>
             <a href="./learning-materials.php" class="btn btn-primary"><i class="bi bi-upload me-2"></i> Publish Material</a>

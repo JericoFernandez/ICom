@@ -400,7 +400,9 @@
                     }
 
                     const card = document.createElement("div");
-                    card.className = "col-md-3 mb-4";
+                   card.className = "col-md-3 mb-4 media-item";
+                    card.dataset.type = material.file_type.toLowerCase();
+                
                     card.innerHTML = `
                         <div class="card shadow-sm border-0 h-100">
                             ${previewHTML}
@@ -438,6 +440,140 @@
                 `;
             }
         }
+
+function setupFilterTabs() {
+    const filterTabs = document.querySelectorAll("#filterTabs .nav-link");
+
+    filterTabs.forEach(tab => {
+        tab.addEventListener("click", e => {
+            e.preventDefault();
+
+            // Toggle active state
+            filterTabs.forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+
+            const filterType = tab.dataset.filter;
+
+            // Query items dynamically
+            const items = document.querySelectorAll(".media-item");
+
+            items.forEach(item => {
+                if (filterType === "all" || item.dataset.type === filterType) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+    });
+}
+
+
+
+        // ✅ Search Materials
+async function searchMaterials() {
+    const query = document.getElementById("searchMaterial").value.trim().toLowerCase();
+    const userId = localStorage.getItem("user_id");
+
+    if (!query) {
+        // If empty, fetch all materials again
+        fetchMaterials();
+        return;
+    }
+
+    const materialsContainer = document.getElementById("materialsContainer");
+    materialsContainer.innerHTML = `
+        <div class="col-12 text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Searching...</span>
+            </div>
+            <p class="text-muted mt-3">Searching materials...</p>
+        </div>
+    `;
+
+    try {
+        // Fetch all materials first (if backend doesn't have search API)
+        const response = await fetch(`${BASE_URL}/materials/${userId}/materials`);
+        const materials = await response.json();
+
+        // Filter materials by title or type
+        const filtered = materials.filter(material =>
+            material.title.toLowerCase().includes(query) ||
+            material.file_type.toLowerCase().includes(query)
+        );
+
+        materialsContainer.innerHTML = "";
+
+        if (filtered.length === 0) {
+            materialsContainer.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <i class="bi bi-search text-muted" style="font-size:3rem;"></i>
+                    <h5 class="mt-3 fw-bold">No results found</h5>
+                    <p class="text-muted">No learning materials matched "${query}".</p>
+                </div>
+            `;
+            return;
+        }
+
+        filtered.forEach(material => {
+            const filePath = material.file_path.startsWith("/") ? material.file_path : "/" + material.file_path;
+            const fileUrl = `${BASE_URL}${filePath}`;
+
+            let previewHTML = "";
+            switch (material.file_type) {
+                case "image":
+                    previewHTML = `<img src="${fileUrl}" class="card-img-top" alt="${material.title}" style="height:200px;object-fit:cover;border-top-left-radius:.5rem;border-top-right-radius:.5rem;">`;
+                    break;
+                case "video":
+                    previewHTML = `<video src="${fileUrl}" class="card-img-top" controls style="height:200px;object-fit:cover;border-top-left-radius:.5rem;border-top-right-radius:.5rem;"></video>`;
+                    break;
+                case "pdf":
+                    previewHTML = `<div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
+                                        <i class="bi bi-file-earmark-pdf text-danger fs-1"></i>
+                                   </div>`;
+                    break;
+                default:
+                    previewHTML = `<div class="d-flex justify-content-center align-items-center" style="height:200px;background:#f8f9fa;">
+                                        <i class="bi bi-file-earmark text-secondary fs-1"></i>
+                                   </div>`;
+            }
+
+            const card = document.createElement("div");
+            card.className = "col-md-3 mb-4 media-item";
+            card.dataset.type = material.file_type.toLowerCase();
+
+            card.innerHTML = `
+                <div class="card shadow-sm border-0 h-100">
+                    ${previewHTML}
+                    <div class="card-body">
+                        <h6 class="fw-bold">${escapeHtml(material.title)}</h6>
+                        <p class="text-muted small mb-1">${escapeHtml(material.description || "No description")}</p>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <small class="text-muted">${material.file_type.toUpperCase()}</small>
+                            <span class="badge ${material.is_public ? 'bg-success' : 'bg-secondary'}">
+                                ${material.is_public ? 'Public' : 'Private'}
+                            </span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary w-100" 
+                                onclick='openEditModal(${material.id}, ${JSON.stringify(material).replace(/'/g, "&#39;")})'>
+                            <i class="bi bi-pencil"></i> Edit
+                        </button>
+                    </div>
+                </div>
+            `;
+            materialsContainer.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Search error:", error);
+        materialsContainer.innerHTML = `
+            <div class="col-12 text-center py-5">
+                <div class="alert alert-danger">Error performing search. Please try again.</div>
+            </div>
+        `;
+    }
+}
+        
 
         function updateCounts(counts) {
             document.getElementById('count-all').textContent = counts.all || 0;
@@ -638,6 +774,18 @@ async function fetchUser() {
         document.addEventListener("DOMContentLoaded", () => {
             fetchMaterials();
             fetchUser();
+            setupFilterTabs();
+
+                // Handle search button click
+    document.getElementById("searchBtn").addEventListener("click", searchMaterials);
+
+    // Handle Enter key inside search input
+    document.getElementById("searchMaterial").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            searchMaterials();
+        }
+    });
         });
 
         function logout() {

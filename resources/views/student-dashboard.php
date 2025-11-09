@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../css/student-dashboard.scss">
+    <link rel="stylesheet" href="../css/student-dashboard.css">
     <title>Student Dashboard</title>
 </head>
 <body>
@@ -20,7 +20,7 @@
     </nav>
 
     <?php
-        include 'components/sidebar.php';
+        include 'components/sidebar-student.php';
         $currentPage = basename($_SERVER['PHP_SELF']);
         renderSidebar($currentPage);
     ?>
@@ -176,5 +176,7 @@
     </script>
     <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../../db_connector/student.js"></script>
+    <script src="../../db_connector/profile.js"></script>
+    <script src="../../db_connector/sidebar.js"></script>
 </body>
 </html>

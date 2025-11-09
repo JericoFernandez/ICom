@@ -54,6 +54,12 @@ async function loadUserProfile() {
         // Populate form with user data
         populateForm(currentUser);
 
+        // ✅ Update welcome message
+        const welcomeName = document.getElementById("welcomeName");
+        if (welcomeName) {
+            welcomeName.textContent = currentUser.username || "User";
+        }
+
         // Hide loading, show form
         const loadingState = document.getElementById('loadingState');
         const profileForm = document.getElementById('profileForm');

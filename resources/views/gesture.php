@@ -41,13 +41,13 @@
                     <div class="card-body">
                         <h6 class="fw-bold mb-3">Camera</h6>
 
-                        <div class="camera-box position-relative">
+                        <div class="camera-box position-relative" style="height: 500px;">
                             <!-- Video -->
                             <video id="camera" 
        class="d-none w-100 h-100 position-absolute top-0 start-0" 
        autoplay 
        playsinline
-       style="transform: scaleX(-1); object-fit: cover;"></video>
+       style="transform: scaleX(-1); object-fit: cover; height: 500px;"></video>
 
                             <!-- Placeholder -->
                             <div id="placeholder" class="d-flex flex-column justify-content-center align-items-center text-center w-100 h-100 position-absolute top-0 start-0">
