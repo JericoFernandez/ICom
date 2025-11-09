@@ -432,8 +432,8 @@
                         <div class="alert alert-danger d-flex align-items-center" role="alert">
                             <i class="bi bi-exclamation-triangle-fill me-3 fs-4"></i>
                             <div>
-                                <strong>Error Loading Materials</strong>
-                                <p class="mb-0">Could not connect to the server. Please check if the backend is running.</p>
+                                <strong>No Materials is added</strong>
+                                <p class="mb-0">No items is added</p>
                             </div>
                         </div>
                     </div>
